@@ -16,9 +16,10 @@ type Tab = "overview" | "evidence" | "comparables";
 
 interface Props {
   data: CaseData;
+  onBack?: () => void;
 }
 
-export function WorkspaceClient({ data }: Props) {
+export function WorkspaceClient({ data, onBack }: Props) {
   const compAnalysis = analyzeComparables(data.comparables);
   const initialDecision = computeDecision(data.conflicts, compAnalysis, data.regulatoryChecklist);
 
@@ -72,8 +73,17 @@ export function WorkspaceClient({ data }: Props) {
           <span className={styles.headerTitle}>RentReady</span>
           <span className={styles.headerSub}>Property decision support</span>
         </div>
-        <div className={styles.headerMeta}>
-          Research: {data.meta.researchDate} &nbsp;·&nbsp; Snapshot only — not live data
+        <div className={styles.headerMeta} style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
+          <span>Research: {data.meta.researchDate} · Snapshot only</span>
+          {onBack && (
+            <button
+              type="button"
+              onClick={onBack}
+              style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "white", borderRadius: "var(--radius-sm)", padding: "2px 10px", fontSize: "var(--text-xs)", cursor: "pointer", fontFamily: "var(--font-body)" }}
+            >
+              Research another
+            </button>
+          )}
         </div>
       </header>
 
