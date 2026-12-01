@@ -56,6 +56,17 @@ function stripHtml(html: string): string {
     .trim();
 }
 
+/** Strip markdown code fences that models sometimes wrap JSON in */
+function stripCodeFences(text: string): string {
+  const trimmed = text.trim();
+  if (trimmed.startsWith("```")) {
+    const lines = trimmed.split("\n");
+    const end = lines.lastIndexOf("```");
+    return lines.slice(1, end > 0 ? end : undefined).join("\n");
+  }
+  return trimmed;
+}
+
 /** Sanitize page text before sending to AI */
 function sanitize(text: string): string {
   return text
@@ -63,17 +74,30 @@ function sanitize(text: string): string {
     .slice(0, MAX_TEXT_CHARS);
 }
 
-export async function fetchAndExtract(url: string): Promise<ResearchResult> {
-  const checkedOn = new Date().toISOString().slice(0, 10);
-  let rawText = "";
-  let fetchStatus: FetchStatus = "failed";
-  let fetchError: string | null = null;
-
-  // Try to fetch the page
+/** Fetch via Jina Reader — renders JS-heavy pages and returns clean markdown */
+async function fetchViaJina(url: string): Promise<{ text: string; error: string | null }> {
+  const jinaUrl = `https://r.jina.ai/${url}`;
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
+    const timer = setTimeout(() => controller.abort(), 20000);
+    const res = await fetch(jinaUrl, {
+      signal: controller.signal,
+      headers: { "Accept": "text/plain", "X-No-Cache": "true" },
+    });
+    clearTimeout(timer);
+    if (!res.ok) return { text: "", error: `Jina returned ${res.status}` };
+    const text = await res.text();
+    return { text: text.slice(0, MAX_TEXT_CHARS * 2), error: null };
+  } catch (err) {
+    return { text: "", error: err instanceof Error ? err.message : "Jina fetch failed" };
+  }
+}
 
+/** Direct fetch — works for sites that don't block server-side requests */
+async function fetchDirect(url: string): Promise<{ text: string; status: number; error: string | null }> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
@@ -82,24 +106,42 @@ export async function fetchAndExtract(url: string): Promise<ResearchResult> {
         "Accept-Language": "en-US,en;q=0.9",
       },
     });
-
     clearTimeout(timer);
-
-    if (res.status === 403 || res.status === 429) {
-      fetchStatus = "blocked";
-      fetchError = `Site returned ${res.status} — automated access blocked.`;
-    } else if (!res.ok) {
-      fetchStatus = "failed";
-      fetchError = `HTTP ${res.status}`;
-    } else {
-      const html = await res.text();
-      rawText = stripHtml(html);
-      fetchStatus = rawText.length > 100 ? "success" : "blocked";
-      if (fetchStatus === "blocked") fetchError = "Page returned minimal content — likely a client-rendered app. Use manual entry.";
-    }
+    if (!res.ok) return { text: "", status: res.status, error: `HTTP ${res.status}` };
+    const html = await res.text();
+    const text = stripHtml(html);
+    return { text, status: res.status, error: null };
   } catch (err) {
-    fetchStatus = "failed";
-    fetchError = err instanceof Error ? err.message : "Fetch failed";
+    return { text: "", status: 0, error: err instanceof Error ? err.message : "Fetch failed" };
+  }
+}
+
+export async function fetchAndExtract(url: string): Promise<ResearchResult> {
+  const checkedOn = new Date().toISOString().slice(0, 10);
+  let rawText = "";
+  let fetchStatus: FetchStatus = "failed";
+  let fetchError: string | null = null;
+
+  // 1. Try direct fetch — fast for open sites
+  const direct = await fetchDirect(url);
+  const directUsable = direct.status === 200 && direct.text.length > 1500;
+
+  if (directUsable) {
+    rawText = direct.text;
+    fetchStatus = "success";
+  } else {
+    // 2. Jina Reader — renders JS, bypasses bot-detection on Zillow/Redfin/etc.
+    const jina = await fetchViaJina(url);
+    const jinaBlocked = jina.text.includes("Access Denied") || jina.text.includes("403: Forbidden") || jina.text.includes("returned error 403");
+    if (!jinaBlocked && jina.text.length > 500) {
+      rawText = jina.text;
+      fetchStatus = "success";
+    } else {
+      fetchStatus = "blocked";
+      fetchError = jinaBlocked
+        ? "This site (Akamai/CDN protection) blocks all automated access including Jina. Use manual entry."
+        : (jina.error ?? direct.error ?? "Could not retrieve page content.");
+    }
   }
 
   if (fetchStatus !== "success" || !rawText) {
@@ -108,7 +150,7 @@ export async function fetchAndExtract(url: string): Promise<ResearchResult> {
       fetchError,
       listing: null,
       extractionStatus: "skipped",
-      rawTextLength: rawText.length,
+      rawTextLength: 0,
       sourceUrl: url,
       checkedOn,
     };
@@ -179,7 +221,7 @@ Required JSON schema:
 
     const raw =
       response.content[0].type === "text"
-        ? JSON.parse(response.content[0].text)
+        ? JSON.parse(stripCodeFences(response.content[0].text))
         : null;
 
     const parsed = ExtractedListingSchema.safeParse(raw);
