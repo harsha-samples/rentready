@@ -1,26 +1,141 @@
-@import "tailwindcss";
-
+/* Design tokens */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-canvas: #FAF9F5;
+  --color-white: #ffffff;
+  --color-navy: #142C35;
+  --color-body: #172C30;
+  --color-teal: #285E50;
+  --color-lime: #DFF77A;
+  --color-border: #D9DED7;
+  --color-muted: #52645F;
+  --color-sage-bg: #EAF2EC;
+  --color-amber-bg: #FFF5E0;
+  --color-red-bg: #FDE8E8;
+  --color-sage-text: #1F5C34;
+  --color-amber-text: #7A4F00;
+  --color-red-text: #8B1A1A;
+  --color-neutral-bg: #F0F0EE;
+  --color-neutral-text: #3A4440;
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "Fira Code", Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-canvas);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+a {
+  color: var(--color-teal);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+a:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  line-height: 1.25;
+}
+
+p { margin: 0; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+th {
+  font-weight: var(--fw-medium);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.status-verified {
+  display: inline-block; padding: 1px 6px; border-radius: var(--radius-sm);
+  background: var(--color-sage-bg); color: var(--color-sage-text);
+  font-size: var(--text-xs); font-weight: var(--fw-medium);
+}
+.status-provisional {
+  display: inline-block; padding: 1px 6px; border-radius: var(--radius-sm);
+  background: var(--color-amber-bg); color: var(--color-amber-text);
+  font-size: var(--text-xs); font-weight: var(--fw-medium);
+}
+.status-disputed {
+  display: inline-block; padding: 1px 6px; border-radius: var(--radius-sm);
+  background: var(--color-red-bg); color: var(--color-red-text);
+  font-size: var(--text-xs); font-weight: var(--fw-medium);
+}
+.status-missing {
+  display: inline-block; padding: 1px 6px; border-radius: var(--radius-sm);
+  background: var(--color-neutral-bg); color: var(--color-neutral-text);
+  font-size: var(--text-xs); font-weight: var(--fw-medium);
+}
+.status-blocking {
+  display: inline-block; padding: 1px 6px; border-radius: var(--radius-sm);
+  background: var(--color-red-bg); color: var(--color-red-text);
+  font-size: var(--text-xs); font-weight: var(--fw-medium); font-style: italic;
+}
+
+@media (max-width: 768px) {
+  :root { --text-base: 14px; }
 }
