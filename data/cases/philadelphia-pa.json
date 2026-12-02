@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "researchDate": "2026-12-01",
+    "slug": "philadelphia-pa",
+    "preview": {
+      "decisionOutcome": "hold",
+      "decisionHeadline": "Hold for Verification",
+      "askingRent": 2400,
+      "bedrooms": 4,
+      "bathrooms": 2,
+      "propertyType": "4BR rowhouse",
+      "conflictCount": 3,
+      "sourceCount": 8
+    },
+    "property": {
+      "address": "4219 Baltimore Ave",
+      "city": "Philadelphia",
+      "state": "PA",
+      "zip": "19104",
+      "county": "Philadelphia",
+      "block": "",
+      "lot": "",
+      "mlsId": ""
+    }
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://www.zillow.com/homedetails/4219-baltimore-ave-philadelphia-pa-19104/",
+      "sourceType": "listing",
+      "family": "zillow",
+      "label": "Zillow — 4219 Baltimore Ave",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "$2,400/mo, 4BR 2BA, 1620sqft, West Philadelphia, available Sep 2027"
+    },
+    {
+      "id": "S02",
+      "url": "https://www.redfin.com/PA/Philadelphia/4219-Baltimore-Ave-19104/",
+      "sourceType": "aggregator",
+      "family": "redfin",
+      "label": "Redfin — 4219 Baltimore Ave",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "retrieved",
+      "excerpt": "Redfin Estimate $1,980/mo. 4BR 2BA rowhouse, 1,620sqft. Sold Jan 2020 for $285,000."
+    },
+    {
+      "id": "S03",
+      "url": "https://property.phila.gov/",
+      "sourceType": "parcel-aggregator",
+      "family": "phila-opa",
+      "label": "Philadelphia OPA — Account 272042900",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "retrieved",
+      "excerpt": "Account 272042900. Market value: $248,000. Land area: 1,245sqft. Improvement: $198,000. Land: $50,000. Taxable 2024."
+    },
+    {
+      "id": "S04",
+      "url": "https://www.phila.gov/departments/department-of-licenses-and-inspections/",
+      "sourceType": "regulatory",
+      "family": "phila-li",
+      "label": "Philadelphia L&I — Rental License",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "not-retrieved",
+      "excerpt": "Rental license and Certificate of Rental Suitability (CRS) status not retrieved from Philadelphia Dept of Licenses & Inspections."
+    },
+    {
+      "id": "S05",
+      "url": "https://www.census.gov/quickfacts/fact/table/philadelphiacitypennsylvania/HSG860224",
+      "sourceType": "census",
+      "family": "census",
+      "label": "Census QuickFacts Philadelphia",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2020/2024",
+      "retrievalStatus": "retrieved",
+      "excerpt": "Median gross rent Philadelphia: $1,189/mo (2020-2024). Citywide; not a 4-bedroom segment estimate."
+    },
+    {
+      "id": "S06",
+      "url": "https://www.zillow.com/homedetails/4109-baltimore-ave-philadelphia-pa/",
+      "sourceType": "comp-listing",
+      "family": "comp-balt-4109",
+      "label": "4109 Baltimore Ave — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-09-01/2028-08-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "4109 Baltimore Ave, Philadelphia PA. 4BR 2BA $2,250/mo Sep 2027. Same block rowhouse."
+    },
+    {
+      "id": "S07",
+      "url": "https://www.apartments.com/4314-walnut-st-1-philadelphia-pa/",
+      "sourceType": "comp-listing",
+      "family": "comp-walnut-4314",
+      "label": "4314 Walnut St #1 — Apartments.com",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-09-01/2028-08-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "4314 Walnut St #1, Philadelphia PA. 4BR 2BA $2,550/mo Sep 2027. One block north, University City transit."
+    },
+    {
+      "id": "S08",
+      "url": "https://www.zillow.com/homedetails/4415-spruce-st-philadelphia-pa/",
+      "sourceType": "comp-listing",
+      "family": "comp-spruce-4415",
+      "label": "4415 Spruce St — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-09-01/2028-08-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "4415 Spruce St, Philadelphia PA. 4BR 2BA $2,400/mo Sep 2027. Direct comp. Same size and bedroom count."
+    }
+  ],
+  "propertyFacts": {
+    "askingRent": {
+      "value": 2400,
+      "unit": "USD/month",
+      "sourceId": "S01",
+      "status": "provisional",
+      "note": "Advertised asking rent; not a signed or legally approved rent."
+    },
+    "bedrooms": {
+      "value": 4,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "bathrooms": {
+      "value": 2,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "squareFeet": {
+      "value": 1620,
+      "sourceId": "S01",
+      "status": "provisional"
+    },
+    "recentSalePrice": {
+      "value": 285000,
+      "sourceId": "S02",
+      "status": "provisional",
+      "note": "Redfin reports sale Jan 2020. Pre-renovation condition likely."
+    },
+    "redfin_estimate": {
+      "value": 1980,
+      "unit": "USD/month",
+      "sourceId": "S02",
+      "status": "provisional",
+      "note": "Automated Redfin estimate. Internal model; may not capture post-renovation condition premium."
+    },
+    "occupancyCertificate": {
+      "value": null,
+      "sourceId": null,
+      "status": "missing",
+      "note": "Philadelphia requires rental license and Certificate of Rental Suitability before renting any unit. Not obtained."
+    }
+  },
+  "conflicts": [
+    {
+      "id": "C01",
+      "field": "rent_metric",
+      "type": "different-metrics",
+      "values": [
+        { "metric": "Asking rent", "value": 2400, "sourceId": "S01" },
+        { "metric": "Redfin estimate", "value": 1980, "sourceId": "S02" }
+      ],
+      "gap": 420,
+      "resolution": "preserved-both",
+      "reason": "Different metrics: advertised asking price vs automated model. Redfin model likely based on comparables that predate any renovation; gap may reflect condition premium. Neither is a signed lease.",
+      "decisionImpact": "informational",
+      "critical": false
+    },
+    {
+      "id": "C02",
+      "field": "assessed_value",
+      "type": "arithmetic-discrepancy",
+      "values": [
+        { "metric": "OPA market value", "value": 248000, "sourceId": "S03" },
+        { "metric": "OPA land", "value": 50000, "sourceId": "S03" },
+        { "metric": "OPA improvement", "value": 198000, "sourceId": "S03" },
+        { "metric": "Components sum", "value": 248000, "sourceId": "S03" }
+      ],
+      "gap": 0,
+      "resolution": "verified-consistent",
+      "reason": "Philadelphia OPA land ($50,000) + improvement ($198,000) = $248,000 matches stated market value. No discrepancy.",
+      "decisionImpact": "informational",
+      "critical": false
+    },
+    {
+      "id": "C03",
+      "field": "rental_license_status",
+      "type": "missing-verification",
+      "values": [
+        { "metric": "Philadelphia rental license", "value": null, "sourceId": "S04" },
+        { "metric": "Retrieved status", "value": null, "sourceId": null }
+      ],
+      "gap": null,
+      "resolution": "missing-evidence-not-confirmed",
+      "reason": "Philadelphia Code §9-3902 requires a rental license for all rental units. Certificate of Rental Suitability (CRS) must be provided to tenants before occupancy. Neither document obtained.",
+      "decisionImpact": "blocking",
+      "critical": true
+    }
+  ],
+  "comparables": [
+    {
+      "id": "CMP01",
+      "address": "4109 Baltimore Ave, Philadelphia PA",
+      "sourceId": "S06",
+      "askingRent": 2250,
+      "bedrooms": 4,
+      "bathrooms": 2,
+      "leaseMonth": "2027-09",
+      "rentalBasis": "whole-house",
+      "notes": "Same block rowhouse. Slightly smaller lot.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP02",
+      "address": "4314 Walnut St #1, Philadelphia PA",
+      "sourceId": "S07",
+      "askingRent": 2550,
+      "bedrooms": 4,
+      "bathrooms": 2,
+      "leaseMonth": "2027-09",
+      "rentalBasis": "whole-house",
+      "notes": "One block north, closer to University City transit. Location premium.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP03",
+      "address": "4415 Spruce St, Philadelphia PA",
+      "sourceId": "S08",
+      "askingRent": 2400,
+      "bedrooms": 4,
+      "bathrooms": 2,
+      "leaseMonth": "2027-09",
+      "rentalBasis": "whole-house",
+      "notes": "Direct comp. Same size and bedroom count.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP04",
+      "address": "5020 Baltimore Ave, Philadelphia PA",
+      "sourceId": "S05",
+      "askingRent": 1950,
+      "bedrooms": 3,
+      "bathrooms": 1,
+      "leaseMonth": "2027-09",
+      "rentalBasis": "whole-house",
+      "notes": "3 bedrooms; different market segment.",
+      "included": false,
+      "exclusionReason": "Bedroom count outside comparable range; excluded."
+    }
+  ],
+  "leaseTerm": {
+    "startDate": "2027-09-01",
+    "endDate": "2028-08-31",
+    "totalDays": 365,
+    "note": "September 1, 2027 to August 31, 2028 inclusive = 365 days."
+  },
+  "regulatoryChecklist": [
+    {
+      "item": "Rental license — Philadelphia Code §9-3902",
+      "status": "missing",
+      "action": "Obtain rental license from Philadelphia Dept of Licenses & Inspections before renting"
+    },
+    {
+      "item": "Certificate of Rental Suitability (CRS) — required before occupancy",
+      "status": "missing",
+      "action": "Obtain CRS from L&I and provide copy to tenant as required"
+    },
+    {
+      "item": "Lead paint disclosure — pre-1978 construction",
+      "status": "unresolved",
+      "action": "Property built pre-1978; confirm lead paint disclosure and XRF inspection compliance"
+    }
+  ]
+}

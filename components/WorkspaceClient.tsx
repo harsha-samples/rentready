@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import type { CaseData, ScenarioInput, AiResult, Decision } from "@/lib/domain/types";
 import { analyzeComparables } from "@/lib/domain/comparables";
 import { computeDecision } from "@/lib/domain/decision";
@@ -21,7 +22,7 @@ interface Props {
 
 export function WorkspaceClient({ data, onBack }: Props) {
   const compAnalysis = analyzeComparables(data.comparables);
-  const initialDecision = computeDecision(data.conflicts, compAnalysis, data.regulatoryChecklist);
+  const initialDecision = computeDecision(data.conflicts, compAnalysis, data.regulatoryChecklist, (data.propertyFacts.askingRent?.value as number) || 0);
 
   const [tab, setTab] = useState<Tab>("overview");
   const [decision] = useState<Decision>(initialDecision);
@@ -71,7 +72,7 @@ export function WorkspaceClient({ data, onBack }: Props) {
       <header className={styles.header} role="banner">
         <div className={styles.headerBrand}>
           <span className={styles.headerTitle}>RentReady</span>
-          <span className={styles.headerSub}>Property decision support</span>
+          <span className={styles.headerSub}>Harsha Rajendra</span>
         </div>
         <div className={styles.headerMeta} style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
           <span>Research: {data.meta.researchDate} · Snapshot only</span>
@@ -87,7 +88,7 @@ export function WorkspaceClient({ data, onBack }: Props) {
         </div>
       </header>
 
-      <div className={styles.propertyBar}>
+      <motion.div className={styles.propertyBar} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}>
         <div>
           <h1 className={styles.propertyAddress}>183 Hamilton Street, New Brunswick, NJ 08901</h1>
           <div className={styles.propertyMeta}>
@@ -103,19 +104,21 @@ export function WorkspaceClient({ data, onBack }: Props) {
           <div className={`${styles.propertyAskValue} num`}>{formatMoney(ask)}/mo</div>
           <div className={styles.propertyAskSub}>Advertised · not signed · not legally approved</div>
         </div>
-      </div>
+      </motion.div>
 
       <nav className={styles.tabs} role="tablist" aria-label="Workspace sections">
         {(["overview", "evidence", "comparables"] as Tab[]).map((t) => (
-          <button
+          <motion.button
             key={t}
             role="tab"
             aria-selected={tab === t}
             className={`${styles.tab} ${tab === t ? styles.tabActive : ""}`}
             onClick={() => setTab(t)}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
           >
             {t === "overview" ? "Overview" : t === "evidence" ? "Evidence & Sources" : "Comparable Rentals"}
-          </button>
+          </motion.button>
         ))}
       </nav>
 
@@ -124,9 +127,79 @@ export function WorkspaceClient({ data, onBack }: Props) {
           Research snapshot: {data.meta.researchDate}. Source data may change. Verify current availability, rent, and regulatory status before making a decision.
         </div>
 
+        <AnimatePresence mode="wait">
         {tab === "overview" && (
+          <motion.div key="overview" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2, ease: "easeOut" }}>
           <>
+            {/* KPI strip */}
+            <motion.div
+              className={styles.kpiStrip}
+              initial="hidden"
+              animate="show"
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
+            >
+              <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
+                <div className={styles.kpiLabel}>Asking Rent</div>
+                <div className={`${styles.kpiValue} num`}>{formatMoney(ask)}</div>
+                <div className={styles.kpiSub}>per month · advertised</div>
+              </motion.div>
+              <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
+                <div className={styles.kpiLabel}>Comparables</div>
+                <div className={styles.kpiValue}>{compAnalysis.count}</div>
+                <div className={styles.kpiSub}>{compAnalysis.lowEvidence ? "low evidence" : "adequate"}</div>
+              </motion.div>
+              <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
+                <div className={styles.kpiLabel}>Comp Median</div>
+                <div className={`${styles.kpiValue} num`}>{compAnalysis.median ? formatMoney(compAnalysis.median) : "—"}</div>
+                <div className={styles.kpiSub}>asking rents · unverified</div>
+              </motion.div>
+              <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
+                <div className={styles.kpiLabel}>Lease Term</div>
+                <div className={styles.kpiValue}>{data.leaseTerm.totalDays}</div>
+                <div className={styles.kpiSub}>days · Jun 2027 – May 2028</div>
+              </motion.div>
+            </motion.div>
+
             <DecisionSummary decision={decision} onReviewMissing={() => setTab("evidence")} />
+
+            {/* Comparable property cards */}
+            {compAnalysis.count > 0 && (
+              <div className={styles.compSection}>
+                <div className={styles.compSectionHeader}>
+                  <div className={styles.panelHeader} style={{ marginBottom: 0 }}>Comparable Properties</div>
+                  <button className={styles.btnSecondary} onClick={() => setTab("comparables")} type="button" style={{ fontSize: "var(--text-xs)" }}>View all</button>
+                </div>
+                <div className={styles.compCardGrid}>
+                  {data.comparables.filter(c => c.included && c.askingRent).slice(0, 3).map((comp, i) => {
+                    const cardBgs = ["#F0EFFD", "#FDF0F5", "#FDFAEC"];
+                    const delta = comp.askingRent! - ask;
+                    return (
+                      <motion.div
+                        key={comp.id}
+                        className={styles.compCard}
+                        style={{ background: cardBgs[i] || "var(--color-surface)" }}
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.35, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
+                        whileHover={{ y: -3, transition: { duration: 0.15 } }}
+                      >
+                        <div className={styles.compCardRentSub}>Asking / month</div>
+                        <div className={`${styles.compCardRent} num`}>{formatMoney(comp.askingRent!)}</div>
+                        <div className={styles.compCardAddress}>{comp.address}</div>
+                        <div className={styles.compCardMeta}>{comp.bedrooms} bed · {comp.bathrooms} bath {comp.leaseMonth ? `· ${comp.leaseMonth}` : ""}</div>
+                        {comp.notes && <div className={styles.compCardNote}>{comp.notes}</div>}
+                        <div className={styles.compCardBadge} style={{
+                          background: delta > 0 ? "rgba(29, 89, 50, 0.12)" : "rgba(139, 26, 26, 0.1)",
+                          color: delta > 0 ? "var(--color-sage-text)" : "var(--color-red-text)"
+                        }}>
+                          {delta > 0 ? "+" : ""}{formatMoney(delta)} vs ask
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             <div className={styles.grid2}>
               <ScenarioPanel
@@ -208,18 +281,22 @@ export function WorkspaceClient({ data, onBack }: Props) {
               </div>
             </div>
           </>
+          </motion.div>
         )}
 
         {tab === "evidence" && (
-          <>
+          <motion.div key="evidence" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2, ease: "easeOut" }}>
             <EvidenceTable conflicts={data.conflicts} sources={data.sources} />
             <SourcesPanel sources={data.sources} />
-          </>
+          </motion.div>
         )}
 
         {tab === "comparables" && (
-          <ComparablesTable analysis={compAnalysis} sources={data.sources} />
+          <motion.div key="comparables" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2, ease: "easeOut" }}>
+            <ComparablesTable analysis={compAnalysis} sources={data.sources} />
+          </motion.div>
         )}
+        </AnimatePresence>
       </main>
     </>
   );

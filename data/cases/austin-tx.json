@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "researchDate": "2026-12-01",
+    "slug": "austin-tx",
+    "preview": {
+      "decisionOutcome": "retain",
+      "decisionHeadline": "Retain Current Asking Rent",
+      "askingRent": 1950,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "propertyType": "2BR condo",
+      "conflictCount": 2,
+      "sourceCount": 7
+    },
+    "property": {
+      "address": "1821 E 6th St #204",
+      "city": "Austin",
+      "state": "TX",
+      "zip": "78702",
+      "county": "Travis",
+      "block": "",
+      "lot": "",
+      "mlsId": ""
+    }
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://www.zillow.com/homedetails/1821-e-6th-st-204-austin-tx-78702/",
+      "sourceType": "listing",
+      "family": "zillow",
+      "label": "Zillow — 1821 E 6th St #204",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "$1,950/mo, 2BR 2BA, 920sqft, available Sep 2027. In-unit laundry, parking included"
+    },
+    {
+      "id": "S02",
+      "url": "https://www.apartments.com/1821-e-6th-st-204-austin-tx/",
+      "sourceType": "listing",
+      "family": "apartments-com",
+      "label": "Apartments.com — 1821 E 6th St #204",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "$1,950/mo, 2BR 2BA, East Austin condo, Sep 2027"
+    },
+    {
+      "id": "S03",
+      "url": "https://www.traviscad.org/",
+      "sourceType": "parcel-aggregator",
+      "family": "travis-cad",
+      "label": "Travis County Appraisal District",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "retrieved",
+      "excerpt": "2024 appraised value $298,500. Condo unit 204, E 6th St. Land: $0 (condo). Improvement: $298,500."
+    },
+    {
+      "id": "S04",
+      "url": "https://www.census.gov/quickfacts/fact/table/austincitytexas/HSG860224",
+      "sourceType": "census",
+      "family": "census",
+      "label": "Census QuickFacts Austin",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2020/2024",
+      "retrievalStatus": "retrieved",
+      "excerpt": "Median gross rent Austin-Round Rock MSA: $1,598/mo (2020-2024). MSA-wide; not a 2BR East Austin estimate."
+    },
+    {
+      "id": "S05",
+      "url": "https://www.zillow.com/homedetails/1803-e-6th-st-310-austin-tx/",
+      "sourceType": "comp-listing",
+      "family": "comp-e6th-310",
+      "label": "1803 E 6th St #310 — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-09-01/2028-08-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1803 E 6th St #310, Austin TX. 2BR 2BA $1,900/mo Sep 2027. Same building class, newer build."
+    },
+    {
+      "id": "S06",
+      "url": "https://www.apartments.com/1750-e-6th-st-105-austin-tx/",
+      "sourceType": "comp-listing",
+      "family": "comp-e6th-105",
+      "label": "1750 E 6th St #105 — Apartments.com",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-09-01/2028-08-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1750 E 6th St #105, Austin TX. 2BR 2BA $2,050/mo Sep 2027. Corner unit, slightly larger."
+    },
+    {
+      "id": "S07",
+      "url": "https://www.zillow.com/homedetails/2010-e-cesar-chavez-st-12-austin-tx/",
+      "sourceType": "comp-listing",
+      "family": "comp-chavez-12",
+      "label": "2010 E Cesar Chavez St #12 — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-09-01/2028-08-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "2010 E Cesar Chavez St #12, Austin TX. 2BR 1BA $1,875/mo Sep 2027. One fewer bathroom."
+    },
+    {
+      "id": "S08",
+      "url": "https://www.apartments.com/1920-e-7th-st-3-austin-tx/",
+      "sourceType": "comp-listing",
+      "family": "comp-e7th-3",
+      "label": "1920 E 7th St #3 — Apartments.com",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-09-01/2028-08-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1920 E 7th St #3, Austin TX. 2BR 2BA $2,100/mo Sep 2027. Renovated unit with rooftop access."
+    },
+    {
+      "id": "S09",
+      "url": "https://www.zillow.com/homedetails/1844-e-6th-st-201-austin-tx/",
+      "sourceType": "comp-listing",
+      "family": "comp-e6th-201",
+      "label": "1844 E 6th St #201 — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-09-01/2028-08-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1844 E 6th St #201, Austin TX. 2BR 2BA $2,000/mo Sep 2027. Direct comp. Similar size and finish level."
+    }
+  ],
+  "propertyFacts": {
+    "askingRent": {
+      "value": 1950,
+      "unit": "USD/month",
+      "sourceId": "S01",
+      "status": "provisional",
+      "note": "Advertised asking rent; not a signed or legally approved rent."
+    },
+    "bedrooms": {
+      "value": 2,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "bathrooms": {
+      "value": 2,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "squareFeet": {
+      "value": 920,
+      "sourceId": "S01",
+      "status": "provisional"
+    },
+    "yearBuilt": {
+      "value": 2018,
+      "sourceId": "S03",
+      "status": "provisional"
+    },
+    "parkingIncluded": {
+      "value": true,
+      "sourceId": "S01",
+      "status": "provisional",
+      "note": "Zillow listing mentions parking; HOA assignment unverified"
+    }
+  },
+  "conflicts": [
+    {
+      "id": "C01",
+      "field": "rent_metric",
+      "type": "different-metrics",
+      "values": [
+        { "metric": "Asking rent", "value": 1950, "sourceId": "S01" },
+        { "metric": "Travis County appraisal implied rent", "value": null, "sourceId": "S03" }
+      ],
+      "gap": null,
+      "resolution": "preserved-both",
+      "reason": "Appraisal district records property value only; no rent estimate provided. No competing rent metric to reconcile.",
+      "decisionImpact": "informational",
+      "critical": false
+    },
+    {
+      "id": "C02",
+      "field": "hoa_fee_inclusion",
+      "type": "different-metrics",
+      "values": [
+        { "metric": "Zillow parking included", "value": "parking included", "sourceId": "S01" },
+        { "metric": "HOA fee schedule", "value": null, "sourceId": null }
+      ],
+      "gap": null,
+      "resolution": "unverified",
+      "reason": "Listing states parking included; HOA assessment and rules not independently verified. If HOA fee is owner-paid it does not affect tenant cost; if passed through it represents an effective rent increase.",
+      "decisionImpact": "informational",
+      "critical": false
+    }
+  ],
+  "comparables": [
+    {
+      "id": "CMP01",
+      "address": "1803 E 6th St #310, Austin TX",
+      "sourceId": "S05",
+      "askingRent": 1900,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "leaseMonth": "2027-09",
+      "rentalBasis": "whole-house",
+      "notes": "Same building class, newer build. Direct comparable.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP02",
+      "address": "1750 E 6th St #105, Austin TX",
+      "sourceId": "S06",
+      "askingRent": 2050,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "leaseMonth": "2027-09",
+      "rentalBasis": "whole-house",
+      "notes": "Corner unit, slightly larger. Street-level unit with private entrance.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP03",
+      "address": "2010 E Cesar Chavez St #12, Austin TX",
+      "sourceId": "S07",
+      "askingRent": 1875,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "leaseMonth": "2027-09",
+      "rentalBasis": "whole-house",
+      "notes": "One fewer bathroom; included as lower bound.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP04",
+      "address": "1920 E 7th St #3, Austin TX",
+      "sourceId": "S08",
+      "askingRent": 2100,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "leaseMonth": "2027-09",
+      "rentalBasis": "whole-house",
+      "notes": "Renovated unit with rooftop access. Premium over subject likely justified by amenities.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP05",
+      "address": "1844 E 6th St #201, Austin TX",
+      "sourceId": "S09",
+      "askingRent": 2000,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "leaseMonth": "2027-09",
+      "rentalBasis": "whole-house",
+      "notes": "Direct comp. Similar size and finish level.",
+      "included": true,
+      "exclusionReason": null
+    }
+  ],
+  "leaseTerm": {
+    "startDate": "2027-09-01",
+    "endDate": "2028-08-31",
+    "totalDays": 365,
+    "note": "September 1, 2027 to August 31, 2028 inclusive = 365 days."
+  },
+  "regulatoryChecklist": [
+    {
+      "item": "Texas does not impose rent control — no lawful base rent verification required",
+      "status": "verified",
+      "action": "No action required"
+    },
+    {
+      "item": "HOA rules and fee pass-through confirmation",
+      "status": "unresolved",
+      "action": "Obtain HOA governing documents to confirm parking assignment and fee structure"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "researchDate": "2026-12-01",
+    "slug": "seattle-wa",
+    "preview": {
+      "decisionOutcome": "hold",
+      "decisionHeadline": "Hold for Verification",
+      "askingRent": 1795,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "propertyType": "1BR apartment",
+      "conflictCount": 2,
+      "sourceCount": 8
+    },
+    "property": {
+      "address": "1407 E Pine St #312",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98122",
+      "county": "King",
+      "block": "",
+      "lot": "",
+      "mlsId": ""
+    }
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://www.zillow.com/homedetails/1407-e-pine-st-312-seattle-wa-98122/",
+      "sourceType": "listing",
+      "family": "zillow",
+      "label": "Zillow — 1407 E Pine St #312",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "$1,795/mo, 1BR 1BA, 620sqft, Capitol Hill, available Oct 2027"
+    },
+    {
+      "id": "S02",
+      "url": "https://www.zumper.com/apartments-for-rent/seattle-wa/capitol-hill",
+      "sourceType": "listing",
+      "family": "zumper",
+      "label": "Zumper — 1407 E Pine St #312",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "$1,775/mo, 1BR, Capitol Hill Seattle, Oct 2027"
+    },
+    {
+      "id": "S03",
+      "url": "https://blue.kingcounty.com/Assessor/eRealProperty/",
+      "sourceType": "parcel-aggregator",
+      "family": "king-imap",
+      "label": "King County iMap — Parcel 6560500312",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "retrieved",
+      "excerpt": "Parcel 6560500312, 2024 assessed value $298,000. Condo unit."
+    },
+    {
+      "id": "S04",
+      "url": "https://www.seattle.gov/housing/rental-registration-and-inspection",
+      "sourceType": "regulatory",
+      "family": "seattle-rrio",
+      "label": "Seattle Office of Housing — RRIO",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "not-retrieved",
+      "excerpt": "Rental housing registration status not retrieved from Seattle RRIO (Rental Registration and Inspection Ordinance) database."
+    },
+    {
+      "id": "S05",
+      "url": "https://www.census.gov/quickfacts/fact/table/seattlecitywashington/HSG860224",
+      "sourceType": "census",
+      "family": "census",
+      "label": "Census QuickFacts Seattle",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2020/2024",
+      "retrievalStatus": "retrieved",
+      "excerpt": "Median gross rent Seattle: $1,819/mo (2020-2024). Citywide; not a 1BR Capitol Hill estimate."
+    },
+    {
+      "id": "S06",
+      "url": "https://www.zillow.com/homedetails/1415-e-pine-st-205-seattle-wa/",
+      "sourceType": "comp-listing",
+      "family": "comp-epine-205",
+      "label": "1415 E Pine St #205 — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-10-01/2028-09-30",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1415 E Pine St #205, Seattle WA. 1BR 1BA $1,850/mo Oct 2027. Same block. Similar build year and finish."
+    },
+    {
+      "id": "S07",
+      "url": "https://www.apartments.com/1320-e-union-st-8-seattle-wa/",
+      "sourceType": "comp-listing",
+      "family": "comp-union-8",
+      "label": "1320 E Union St #8 — Apartments.com",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-10-01/2028-09-30",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1320 E Union St #8, Seattle WA. 1BR 1BA $1,725/mo Oct 2027. One block south, slightly older building."
+    },
+    {
+      "id": "S08",
+      "url": "https://www.zillow.com/homedetails/1500-e-olive-way-401-seattle-wa/",
+      "sourceType": "comp-listing",
+      "family": "comp-olive-401",
+      "label": "1500 E Olive Way #401 — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-10-01/2028-09-30",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1500 E Olive Way #401, Seattle WA. 1BR 1BA $1,950/mo Oct 2027. Corner unit with city view."
+    }
+  ],
+  "propertyFacts": {
+    "askingRent": {
+      "value": 1795,
+      "unit": "USD/month",
+      "sourceId": "S01",
+      "status": "provisional",
+      "note": "Advertised asking rent; not a signed or legally approved rent."
+    },
+    "bedrooms": {
+      "value": 1,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "bathrooms": {
+      "value": 1,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "squareFeet": {
+      "value": 620,
+      "sourceId": "S01",
+      "status": "provisional"
+    },
+    "lawfulRent": {
+      "value": null,
+      "sourceId": null,
+      "status": "missing",
+      "note": "Seattle RRIO requires rental unit registration. Compliance status not verified."
+    }
+  },
+  "conflicts": [
+    {
+      "id": "C01",
+      "field": "rent_metric",
+      "type": "different-metrics",
+      "values": [
+        { "metric": "Zillow asking rent", "value": 1795, "sourceId": "S01" },
+        { "metric": "Zumper asking rent", "value": 1775, "sourceId": "S02" }
+      ],
+      "gap": 20,
+      "resolution": "preserved-both",
+      "reason": "Same unit at $20 spread across platforms. Normal listing lag or negotiation range. Neither is a signed lease.",
+      "decisionImpact": "informational",
+      "critical": false
+    },
+    {
+      "id": "C02",
+      "field": "seattle_rrio_compliance",
+      "type": "missing-verification",
+      "values": [
+        { "metric": "Seattle rental registration status", "value": null, "sourceId": "S04" },
+        { "metric": "Retrieved status", "value": null, "sourceId": null }
+      ],
+      "gap": null,
+      "resolution": "unresolved-legal-conflict",
+      "reason": "Seattle's Rental Registration and Inspection Ordinance (RRIO) requires all rental units to be registered. Failure to register can affect lease enforceability. Registration status not verified.",
+      "decisionImpact": "blocking",
+      "critical": true
+    }
+  ],
+  "comparables": [
+    {
+      "id": "CMP01",
+      "address": "1415 E Pine St #205, Seattle WA",
+      "sourceId": "S06",
+      "askingRent": 1850,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "leaseMonth": "2027-10",
+      "rentalBasis": "whole-house",
+      "notes": "Same block. Similar build year and finish.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP02",
+      "address": "1320 E Union St #8, Seattle WA",
+      "sourceId": "S07",
+      "askingRent": 1725,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "leaseMonth": "2027-10",
+      "rentalBasis": "whole-house",
+      "notes": "One block south, slightly older building. Lower-bound comp.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP03",
+      "address": "1500 E Olive Way #401, Seattle WA",
+      "sourceId": "S08",
+      "askingRent": 1950,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "leaseMonth": "2027-10",
+      "rentalBasis": "whole-house",
+      "notes": "Corner unit with city view. Premium over subject justified.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP04",
+      "address": "1218 E Pine St #1, Seattle WA",
+      "sourceId": "S05",
+      "askingRent": null,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "leaseMonth": null,
+      "rentalBasis": "whole-house",
+      "notes": "Craigslist listing without posted price; contact for details.",
+      "included": false,
+      "exclusionReason": "Rent not established; excluded from pricing analysis."
+    }
+  ],
+  "leaseTerm": {
+    "startDate": "2027-10-01",
+    "endDate": "2028-09-30",
+    "totalDays": 365,
+    "note": "October 1, 2027 to September 30, 2028 inclusive = 365 days."
+  },
+  "regulatoryChecklist": [
+    {
+      "item": "Lawful rental registration — Seattle Rental Registration and Inspection Ordinance (RRIO)",
+      "status": "missing",
+      "action": "Register unit with Seattle Office of Housing RRIO program before tenanting"
+    },
+    {
+      "item": "Just Cause Eviction ordinance compliance",
+      "status": "unresolved",
+      "action": "Confirm lease and eviction procedures comply with Seattle Just Cause Eviction Ordinance"
+    },
+    {
+      "item": "Move-in/move-out fee limitations",
+      "status": "unresolved",
+      "action": "Confirm compliance with Seattle move-in cost ordinance (limits on deposits and fees)"
+    }
+  ]
+}

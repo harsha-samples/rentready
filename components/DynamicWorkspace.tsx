@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import type { ResearchResult } from "@/lib/ai/extract-listing";
-import type { AiResult } from "@/lib/domain/types";
 import { formatMoney, calcBreakEvenDays } from "@/lib/domain/scenario";
 import { saveNote, loadStoredState } from "@/lib/storage";
 import styles from "./Workspace.module.css";
@@ -20,17 +20,15 @@ function leaseDaysFromDates(start: string | null, end: string | null): number {
 }
 
 export function DynamicWorkspace({ result, onReset }: Props) {
-  const listing = result.listing!;
-  const leaseDays = leaseDaysFromDates(listing.leaseStart, listing.leaseEnd);
-  const baseRent = listing.monthlyRent ?? 0;
+  const listing = result.listing;
+  const baseRent = listing?.monthlyRent ?? 0;
+  const leaseDays = leaseDaysFromDates(listing?.leaseStart ?? null, listing?.leaseEnd ?? null);
 
   const [rawCandidate, setRawCandidate] = useState(String(Math.round(baseRent * 1.05)));
   const [rawCandVacancy, setRawCandVacancy] = useState("30");
   const [rawBaseVacancy, setRawBaseVacancy] = useState("0");
   const [note, setNote] = useState(() => loadStoredState().note);
   const [noteSaved, setNoteSaved] = useState<"saved" | "error" | null>(null);
-  const [aiResult, setAiResult] = useState<AiResult | null>(null);
-  const [aiLoading, setAiLoading] = useState(false);
 
   const candidateRent = parseFloat(rawCandidate) || baseRent;
   const candVacancy = parseInt(rawCandVacancy, 10) || 0;
@@ -63,18 +61,27 @@ export function DynamicWorkspace({ result, onReset }: Props) {
     setTimeout(() => setNoteSaved(null), 2500);
   }
 
-  async function handleAnalyze() {
-    setAiLoading(true);
-    setAiResult(null);
-    try {
-      const res = await fetch("/api/analyze", { method: "POST" });
-      const data: AiResult = await res.json();
-      setAiResult(data);
-    } catch {
-      setAiResult({ stage1Status: "failed", stage2Status: "skipped", explanation: null, extractedClaims: [], elapsedMs: null, errorMessage: "Request failed." });
-    } finally {
-      setAiLoading(false);
-    }
+  if (!listing) {
+    return (
+      <>
+        <header className={styles.header} role="banner">
+          <div className={styles.headerBrand}>
+            <span className={styles.headerTitle}>RentReady</span>
+            <span className={styles.headerSub}>Harsha Rajendra</span>
+          </div>
+          <button
+            type="button"
+            onClick={onReset}
+            style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "white", borderRadius: "var(--radius-sm)", padding: "2px 10px", fontSize: "var(--text-xs)", cursor: "pointer", fontFamily: "var(--font-body)" }}
+          >
+            Go back
+          </button>
+        </header>
+        <main className={styles.main} style={{ textAlign: "center", paddingTop: "var(--space-12)", color: "var(--color-muted)" }}>
+          No listing data — extraction failed or was skipped.
+        </main>
+      </>
+    );
   }
 
   const displayAddress = [listing.address, listing.city, listing.state, listing.zip].filter(Boolean).join(", ") || "Unknown address";
@@ -84,7 +91,7 @@ export function DynamicWorkspace({ result, onReset }: Props) {
       <header className={styles.header} role="banner">
         <div className={styles.headerBrand}>
           <span className={styles.headerTitle}>RentReady</span>
-          <span className={styles.headerSub}>Property decision support</span>
+          <span className={styles.headerSub}>Harsha Rajendra</span>
         </div>
         <div className={styles.headerMeta} style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
           <span>Analyzed: {result.checkedOn}</span>
@@ -122,20 +129,44 @@ export function DynamicWorkspace({ result, onReset }: Props) {
       </div>
 
       <main className={styles.main} role="main">
-        {/* Extraction quality notice */}
-        <div className={styles.researchNotice} style={{ background: listing.confidence === "high" ? "var(--color-sage-bg)" : listing.confidence === "low" ? "var(--color-amber-bg)" : "var(--color-neutral-bg)", color: listing.confidence === "high" ? "var(--color-sage-text)" : listing.confidence === "low" ? "var(--color-amber-text)" : "var(--color-neutral-text)" }}>
-          Extraction confidence: <strong>{listing.confidence}</strong>.
-          {listing.extractionNotes && ` ${listing.extractionNotes}`}
-          {" "}All data is AI-extracted and unverified — confirm against the original listing before making decisions.
+        <motion.div
+          className={styles.kpiStrip}
+          initial="hidden"
+          animate="show"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
+        >
+          <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
+            <div className={styles.kpiLabel}>Monthly Rent</div>
+            <div className={`${styles.kpiValue} num`}>{baseRent > 0 ? formatMoney(baseRent) : "—"}</div>
+            <div className={styles.kpiSub}>AI-extracted · unverified</div>
+          </motion.div>
+          <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
+            <div className={styles.kpiLabel}>Bedrooms</div>
+            <div className={styles.kpiValue}>{listing.bedrooms ?? "—"}</div>
+            <div className={styles.kpiSub}>{listing.bathrooms ? `${listing.bathrooms} bath` : "baths unknown"}</div>
+          </motion.div>
+          <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
+            <div className={styles.kpiLabel}>Property Type</div>
+            <div className={styles.kpiValue} style={{ fontSize: "var(--text-xl)", letterSpacing: 0 }}>{listing.propertyType ?? "—"}</div>
+            <div className={styles.kpiSub}>{listing.squareFeet ? `${listing.squareFeet.toLocaleString()} sq ft` : "size unknown"}</div>
+          </motion.div>
+          <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
+            <div className={styles.kpiLabel}>Confidence</div>
+            <div className={styles.kpiValue} style={{ fontSize: "var(--text-xl)", letterSpacing: 0, textTransform: "capitalize" }}>{listing.confidence}</div>
+            <div className={styles.kpiSub}>extraction quality</div>
+          </motion.div>
+        </motion.div>
+
+        <div className={styles.researchNotice}>
+          AI extraction confidence: <strong>{listing.confidence}</strong>.{listing.extractionNotes && ` ${listing.extractionNotes}`}{" "}All data unverified — confirm against the original listing before making decisions.
         </div>
 
-        {/* Decision banner */}
-        <div className={`${styles.decisionBanner} ${styles.decisionHold}`} role="region" aria-label="Decision">
+        <motion.div className={`${styles.decisionBanner} ${styles.decisionHold}`} role="region" aria-label="Decision" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}>
           <div>
             <div className={styles.decisionOutcome}>Decision</div>
             <div className={styles.decisionHeadline}>Hold for Verification</div>
             <p className={styles.decisionRationale}>
-              For any property, a supported rent pricing decision requires: verified asking rent, lawful rent registration (if rent-controlled), certificate of occupancy, and comparable achieved lease prices. These cannot be established from a single listing page alone.
+              A supported rent pricing decision requires: verified asking rent, lawful rent registration (if rent-controlled), certificate of occupancy, and comparable achieved lease prices. These cannot be established from a single listing page alone.
             </p>
             <ul className={styles.blockingList} aria-label="Blocking conditions">
               <li className={styles.blockingItem}>Lawful base rent and rent control status not verified</li>
@@ -144,11 +175,10 @@ export function DynamicWorkspace({ result, onReset }: Props) {
               <li className={styles.blockingItem}>AI-extracted data unverified against original source</li>
             </ul>
           </div>
-        </div>
+        </motion.div>
 
         <div className={styles.grid2}>
-          {/* Scenario panel */}
-          <div className={styles.panel}>
+          <motion.div className={styles.panel} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number], delay: 0 }}>
             <div className={styles.panelHeader}>Rent &amp; Vacancy Scenario</div>
             <div className={styles.scenarioGrid} style={{ marginBottom: "var(--space-4)" }}>
               <div className={styles.scenarioGroup}>
@@ -195,10 +225,9 @@ export function DynamicWorkspace({ result, onReset }: Props) {
                 <p className={styles.resultNote}>Hypothetical gross collection only — not NOI, profit, or expected revenue.</p>
               </>
             )}
-          </div>
+          </motion.div>
 
-          {/* Property details + note */}
-          <div className={styles.panel}>
+          <motion.div className={styles.panel} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number], delay: 0.1 }}>
             <div className={styles.panelHeader}>Extracted details</div>
             <table style={{ marginBottom: "var(--space-4)" }}>
               <tbody>
@@ -228,7 +257,6 @@ export function DynamicWorkspace({ result, onReset }: Props) {
                 <div style={{ fontSize: "var(--text-sm)", color: "var(--color-muted)", lineHeight: 1.6 }}>{listing.amenities.join(" · ")}</div>
               </div>
             )}
-
             <div style={{ borderTop: "1px solid var(--color-border)", paddingTop: "var(--space-4)", marginTop: "var(--space-2)" }}>
               <div className={styles.panelHeader} style={{ marginBottom: "var(--space-2)" }}>Decision note</div>
               <textarea className={styles.noteArea} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Record your questions or next steps..." aria-label="Decision note" />
@@ -238,11 +266,10 @@ export function DynamicWorkspace({ result, onReset }: Props) {
                 {noteSaved === "error" && <span className={styles.saveError} role="alert">Save failed</span>}
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Verification checklist */}
-        <div className={styles.panel} style={{ marginBottom: "var(--space-5)" }}>
+        <motion.div className={styles.panel} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.3, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}>
           <div className={styles.panelHeader}>Before deciding on rent — verify these</div>
           <ul className={styles.checklist}>
             {[
@@ -259,47 +286,7 @@ export function DynamicWorkspace({ result, onReset }: Props) {
               </li>
             ))}
           </ul>
-        </div>
-
-        {/* AI analysis */}
-        <div className={styles.panelFull}>
-          <div className={styles.panelFullHeader}>
-            <span>AI Analysis (183 Hamilton St reference property)</span>
-            <button className={styles.btnPrimary} onClick={handleAnalyze} disabled={aiLoading} type="button">
-              {aiLoading && <span className={styles.spinner} aria-hidden="true" />}
-              {aiLoading ? "Analyzing…" : "Run analysis"}
-            </button>
-          </div>
-          <div className={styles.aiStatus}>
-            {!aiResult && !aiLoading && (
-              <>
-                <div className={`${styles.aiStatusIcon} ${styles.aiStatusIconSkipped}`} aria-hidden="true">AI</div>
-                <div className={styles.aiStatusBody}>
-                  <div className={styles.aiStatusLabel}>Not yet run</div>
-                  <p className={styles.aiStatusText}>Runs against the 183 Hamilton St reference property sources. Requires ANTHROPIC_API_KEY.</p>
-                </div>
-              </>
-            )}
-            {aiLoading && (
-              <>
-                <div className={`${styles.aiStatusIcon} ${styles.aiStatusIconSkipped}`} aria-hidden="true">AI</div>
-                <div className={styles.aiStatusBody}><div className={styles.aiStatusLabel}>Analyzing…</div></div>
-              </>
-            )}
-            {aiResult && (
-              <>
-                <div className={`${styles.aiStatusIcon} ${aiResult.stage2Status === "success" ? styles.aiStatusIconSuccess : styles.aiStatusIconFailed}`} aria-hidden="true">
-                  {aiResult.stage2Status === "success" ? "✓" : "!"}
-                </div>
-                <div className={styles.aiStatusBody}>
-                  <div className={styles.aiStatusLabel}>Stage 1: {aiResult.stage1Status} · Stage 2: {aiResult.stage2Status}</div>
-                  {aiResult.errorMessage && <p className={styles.aiStatusText} style={{ color: "var(--color-amber-text)" }}>{aiResult.errorMessage}</p>}
-                  {aiResult.explanation && <div className={styles.aiExplanation} style={{ marginTop: "var(--space-3)" }}>{aiResult.explanation}</div>}
-                </div>
-              </>
-            )}
-          </div>
-        </div>
+        </motion.div>
       </main>
     </>
   );

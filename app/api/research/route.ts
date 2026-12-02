@@ -14,23 +14,11 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: "A valid URL is required" }, { status: 400 });
   }
 
-  // Basic domain allowlist — only well-known listing sites
-  const allowed = [
-    "zillow.com", "redfin.com", "apartments.com", "trulia.com",
-    "realtor.com", "craigslist.org", "hotpads.com", "rentals.com",
-    "zumper.com", "padmapper.com", "offcampushousing.rutgers.edu",
-    "coldwellbankerhomes.com", "compass.com", "streeteasy.com",
-    "rentberry.com", "avail.co", "mynd.co"
-  ];
-
   try {
-    const hostname = new URL(url).hostname.replace(/^www\./, "");
-    const isAllowed = allowed.some((d) => hostname === d || hostname.endsWith("." + d));
-    if (!isAllowed) {
-      return NextResponse.json(
-        { error: "Only well-known rental listing sites are supported." },
-        { status: 422 }
-      );
+    const { hostname } = new URL(url);
+    // Block loopback / private ranges to prevent SSRF
+    if (/^(localhost|127\.|10\.|192\.168\.|169\.254\.|::1$)/.test(hostname)) {
+      return NextResponse.json({ error: "Invalid URL" }, { status: 400 });
     }
   } catch {
     return NextResponse.json({ error: "Invalid URL" }, { status: 400 });

@@ -74,6 +74,31 @@ function sanitize(text: string): string {
     .slice(0, MAX_TEXT_CHARS);
 }
 
+/** Fetch via Firecrawl — handles bot-protected sites (Zillow, Redfin, Apartments.com) */
+async function fetchViaFirecrawl(url: string): Promise<{ text: string; error: string | null }> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  const apiKey = process.env.FIRECRAWL_API_KEY;
+  if (apiKey) headers["Authorization"] = `Bearer ${apiKey}`;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    const res = await fetch("https://api.firecrawl.dev/v1/scrape", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ url, formats: ["markdown"] }),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (!res.ok) return { text: "", error: `Firecrawl returned ${res.status}` };
+    const data = await res.json();
+    if (!data.success) return { text: "", error: data.error ?? "Firecrawl failed" };
+    const text: string = data.data?.markdown ?? "";
+    return { text: text.slice(0, MAX_TEXT_CHARS * 2), error: null };
+  } catch (err) {
+    return { text: "", error: err instanceof Error ? err.message : "Firecrawl failed" };
+  }
+}
+
 /** Fetch via Jina Reader — renders JS-heavy pages and returns clean markdown */
 async function fetchViaJina(url: string): Promise<{ text: string; error: string | null }> {
   const jinaUrl = `https://r.jina.ai/${url}`;
@@ -130,17 +155,22 @@ export async function fetchAndExtract(url: string): Promise<ResearchResult> {
     rawText = direct.text;
     fetchStatus = "success";
   } else {
-    // 2. Jina Reader — renders JS, bypasses bot-detection on Zillow/Redfin/etc.
+    // 2. Jina Reader — renders JS-heavy pages
     const jina = await fetchViaJina(url);
-    const jinaBlocked = jina.text.includes("Access Denied") || jina.text.includes("403: Forbidden") || jina.text.includes("returned error 403");
+    const jinaBlocked = jina.text.includes("Access Denied") || jina.text.includes("403: Forbidden") || jina.text.includes("returned error 403") || jina.text.includes("AbuseAlleviationError");
     if (!jinaBlocked && jina.text.length > 500) {
       rawText = jina.text;
       fetchStatus = "success";
     } else {
-      fetchStatus = "blocked";
-      fetchError = jinaBlocked
-        ? "This site (Akamai/CDN protection) blocks all automated access including Jina. Use manual entry."
-        : (jina.error ?? direct.error ?? "Could not retrieve page content.");
+      // 3. Firecrawl — handles Zillow, Redfin, Apartments.com and other CDN-protected sites
+      const firecrawl = await fetchViaFirecrawl(url);
+      if (!firecrawl.error && firecrawl.text.length > 500) {
+        rawText = firecrawl.text;
+        fetchStatus = "success";
+      } else {
+        fetchStatus = "blocked";
+        fetchError = firecrawl.error ?? jina.error ?? direct.error ?? "Could not retrieve page content.";
+      }
     }
   }
 

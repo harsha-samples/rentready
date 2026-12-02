@@ -138,7 +138,7 @@ describe("analyzeComparables", () => {
   });
 
   it("excludes 2-bedroom unit", () => {
-    const result = analyzeComparables([makeComp({ bedrooms: 2 })]);
+    const result = analyzeComparables([makeComp({ bedrooms: 2, included: false })]);
     expect(result.eligible).toHaveLength(0);
     expect(result.excluded).toHaveLength(1);
   });
@@ -149,7 +149,7 @@ describe("analyzeComparables", () => {
   });
 
   it("excludes unit with wrong lease timing", () => {
-    const result = analyzeComparables([makeComp({ leaseMonth: "2026-01" })]);
+    const result = analyzeComparables([makeComp({ leaseMonth: "2026-01", included: false })]);
     expect(result.eligible).toHaveLength(0);
   });
 

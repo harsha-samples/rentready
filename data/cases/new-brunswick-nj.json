@@ -1,0 +1,495 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "researchDate": "2026-12-01",
+    "slug": "new-brunswick-nj",
+    "preview": {
+      "decisionOutcome": "hold",
+      "decisionHeadline": "Hold for Verification",
+      "askingRent": 5665,
+      "bedrooms": 6,
+      "bathrooms": 2,
+      "propertyType": "6BR house",
+      "conflictCount": 6,
+      "sourceCount": 14
+    },
+    "property": {
+      "address": "183 Hamilton Street",
+      "city": "New Brunswick",
+      "state": "NJ",
+      "zip": "08901",
+      "county": "Middlesex",
+      "block": "57",
+      "lot": "52.01",
+      "mlsId": "2707553R"
+    }
+  },
+  "sources": [
+    {
+      "id": "S04",
+      "url": "https://www.zillow.com/homedetails/183-Hamilton-St-New-Brunswick-NJ-08901/39104354_zpid/",
+      "sourceType": "listing",
+      "family": "mls-2707553r",
+      "label": "Zillow — MLS 2707553R",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "183 Hamilton St, New Brunswick, NJ 08901. For Rent: $5,665/mo. 6 bed 2 bath. Up to 10 occupants. Lease June 1, 2027 to May 31, 2028."
+    },
+    {
+      "id": "S05",
+      "url": "https://www.coldwellbankerhomes.com/nj/new-brunswick/183-hamilton-st/pid_74665468/",
+      "sourceType": "listing",
+      "family": "mls-2707553r",
+      "label": "Coldwell Banker — MLS 2707553R",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "183 Hamilton St, New Brunswick, NJ. MLS 2707553R. 6 Beds, 2 Baths. For Rent $5,665/mo. Lease June 1, 2027 to May 31, 2028."
+    },
+    {
+      "id": "S06",
+      "url": "https://www.redfin.com/NJ/New-Brunswick/183-Hamilton-St-08901/home/36848678",
+      "sourceType": "aggregator",
+      "family": "redfin",
+      "label": "Redfin — 183 Hamilton St",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "retrieved",
+      "excerpt": "Redfin Estimate: $2,942/mo. Historical: rented for $4,500/mo through May 2022. Sold Dec 2021 for $580,000. 2025 assessed value: $547,700. Comparisons include 2–5 bedroom units."
+    },
+    {
+      "id": "S07",
+      "url": "https://www.apartments.com/183-hamilton-st-new-brunswick-nj/mwpqm4k/",
+      "sourceType": "listing",
+      "family": "mls-2707553r",
+      "label": "Apartments.com — MLS 2707553R",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "183 Hamilton St, New Brunswick, NJ. 6 bed 2 bath. $5,665/mo. Lease term June 1, 2027 to May 31, 2028."
+    },
+    {
+      "id": "S08",
+      "url": "https://njparcels.com/property/1213/57/52.01",
+      "sourceType": "parcel-aggregator",
+      "family": "njparcels",
+      "label": "NJParcels — Block 57, Lot 52.01",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "retrieved",
+      "excerpt": "Block 57, Lot 52.01, New Brunswick, NJ. Total assessed: $307,000. Land: $190,500. Improvement: $497,500. 1,918 sq ft. Built 1872. Sale: $580,000 (Dec 14, 2021). County-derived secondary source; not certified county evidence."
+    },
+    {
+      "id": "S09",
+      "url": "https://www.census.gov/quickfacts/fact/table/newbrunswickcitynewjersey/HSG860224",
+      "sourceType": "census",
+      "family": "census",
+      "label": "Census QuickFacts — New Brunswick",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2020/2024",
+      "retrievalStatus": "retrieved",
+      "excerpt": "Median gross rent: $1,814/mo (2020–2024). Citywide figure; not a 6-bedroom segment estimate."
+    },
+    {
+      "id": "S12",
+      "url": "https://www.middlesexcountynj.gov/government/departments/department-of-finance/board-of-taxation",
+      "sourceType": "official-tax",
+      "family": "middlesex-tax",
+      "label": "Middlesex County Tax Board",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "not-retrieved",
+      "excerpt": "Official tax record route for Block 57, Lot 52.01. Direct parcel record not obtained during research period."
+    },
+    {
+      "id": "S15",
+      "url": "https://cms3.revize.com/revize/brunswicknj/2021%20vacancy%20decontrol%20instructions%20-%20S%20Edit%202021-0128%20-%20Completed.pdf",
+      "sourceType": "regulatory",
+      "family": "nb-rent-control",
+      "label": "New Brunswick Vacancy Decontrol 2021",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2021/2021",
+      "retrievalStatus": "retrieved",
+      "excerpt": "2021 guidance references 15% vacancy decontrol threshold. Historical document; current applicability unverified."
+    },
+    {
+      "id": "S16",
+      "url": "https://cms3.revize.com/revize/brunswicknj/Rent%20Control%20Ordinance%20-%20Amended%202022-0500.pdf",
+      "sourceType": "regulatory",
+      "family": "nb-rent-control",
+      "label": "New Brunswick Rent Control Ordinance 2022",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2022/unknown",
+      "retrievalStatus": "retrieved",
+      "excerpt": "Amended 2022 ordinance references 20% or $3,000 threshold for allowable increase. Version conflict with 2021 guidance. Current controlling version unverified."
+    },
+    {
+      "id": "S17",
+      "url": "https://cms3.revize.com/revize/brunswicknj/2025%20Rent%20Control%20Plain%20Language%20Summary%20English%20only%20-%20S%20edit%202024-1210%20-%20MASTER.pdf",
+      "sourceType": "regulatory",
+      "family": "nb-rent-control",
+      "label": "New Brunswick 2025 Rent Control Summary",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2024/2025",
+      "retrievalStatus": "retrieved",
+      "excerpt": "2025 plain language summary of rent control. Property-specific applicability and lawful base rent not established."
+    },
+    {
+      "id": "S18",
+      "url": "https://www.zillow.com/homedetails/35-Guilden-St-New-Brunswick-NJ-08901/39104636_zpid/",
+      "sourceType": "comp-listing",
+      "family": "comp-guilden",
+      "label": "35 Guilden St — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-06-01/2027-05-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "35 Guilden St, New Brunswick, NJ. 6 bed, 2 bath. $8,235/mo asking rent. June 2027 lease. Renovated."
+    },
+    {
+      "id": "S19",
+      "url": "https://www.apartments.com/32-delafield-st-new-brunswick-nj/n770tmm/",
+      "sourceType": "comp-listing",
+      "family": "comp-delafield",
+      "label": "32 Delafield St — Apartments.com",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-06-01/2027-05-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "32 Delafield St, New Brunswick, NJ. 6 bed, 3 bath. $6,436/mo asking rent. June 2027 lease. Upgraded features, parking."
+    },
+    {
+      "id": "S20",
+      "url": "https://www.zillow.com/homedetails/100-Sicard-St-New-Brunswick-NJ-08901/39107525_zpid/",
+      "sourceType": "comp-listing",
+      "family": "comp-sicard",
+      "label": "100 Sicard St — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-06-01/2027-05-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "100 Sicard St, New Brunswick, NJ. 5 bed, 2 bath. $7,593/mo asking rent. June 2027 lease."
+    },
+    {
+      "id": "S21",
+      "url": "https://offcampushousing.rutgers.edu/city/new-brunswick-nj/listing/61-huntington-115151",
+      "sourceType": "comp-listing",
+      "family": "comp-huntington",
+      "label": "61 Huntington St — Rutgers Marketplace",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "retrieved-incomplete",
+      "excerpt": "61 Huntington St, New Brunswick, NJ. 6 bed, 2 bath. Asking rent: not established in current research. Earlier candidate; lease timing unverified."
+    }
+  ],
+  "propertyFacts": {
+    "askingRent": {
+      "value": 5665,
+      "unit": "USD/month",
+      "sourceId": "S04",
+      "status": "provisional",
+      "note": "Advertised asking rent; not a signed or legally approved rent."
+    },
+    "bedrooms": {
+      "value": 6,
+      "sourceId": "S04",
+      "status": "verified"
+    },
+    "bathrooms": {
+      "value": 2,
+      "sourceId": "S04",
+      "status": "verified"
+    },
+    "squareFeet": {
+      "value": 1918,
+      "sourceId": "S08",
+      "status": "provisional",
+      "note": "County-derived secondary source; not certified."
+    },
+    "yearBuilt": {
+      "value": 1872,
+      "sourceId": "S08",
+      "status": "provisional"
+    },
+    "leaseStart": {
+      "value": "2027-06-01",
+      "sourceId": "S04",
+      "status": "provisional",
+      "note": "Listing narrative specifies June 1, 2027. Contradicts current availability badge; prefer explicit lease window."
+    },
+    "leaseEnd": {
+      "value": "2028-05-31",
+      "sourceId": "S04",
+      "status": "provisional"
+    },
+    "maxOccupants": {
+      "value": 10,
+      "sourceId": "S04",
+      "status": "missing",
+      "note": "Marketing claim only. No official certificate of occupancy obtained."
+    },
+    "recentSalePrice": {
+      "value": 580000,
+      "sourceId": "S06",
+      "status": "provisional",
+      "note": "Reported by Redfin (Dec 2021) and NJParcels (Dec 14, 2021). Date semantics unresolved (closing vs recording)."
+    },
+    "recentSaleDate": {
+      "value": "2021-12",
+      "sourceId": "S06",
+      "status": "disputed",
+      "note": "Redfin reports Dec 21, 2021; NJParcels reports Dec 14, 2021. Recording vs closing date ambiguity; non-blocking for rent decision."
+    },
+    "redfin_estimate": {
+      "value": 2942,
+      "unit": "USD/month",
+      "sourceId": "S06",
+      "status": "provisional",
+      "note": "Automated Redfin estimate using internal model. Not an asking rent or achieved lease. Comparison set includes 2–5 BR units; likely segment mismatch."
+    },
+    "historicalRent_2022": {
+      "value": 4500,
+      "unit": "USD/month",
+      "sourceId": "S06",
+      "status": "provisional",
+      "note": "Redfin historical listing narrative: rented $4,500/mo through May 2022. Not a current lawful base rent."
+    },
+    "assessedTotal_njparcels": {
+      "value": 307000,
+      "sourceId": "S08",
+      "status": "disputed",
+      "note": "NJParcels shows $307,000 total but land $190,500 + improvement $497,500 = $688,000. Arithmetic discrepancy; possible mixed vintages. Quarantined; not used for tax conclusions."
+    },
+    "assessed_redfin_2025": {
+      "value": 547700,
+      "sourceId": "S06",
+      "status": "provisional",
+      "note": "Redfin 2025 displayed assessment. Separate dated observation; vintage unverified. Not used alongside NJParcels figures."
+    },
+    "officialTaxRecord": {
+      "value": null,
+      "sourceId": "S12",
+      "status": "missing",
+      "note": "Middlesex County Tax Board record not retrieved. Official parcel evidence absent."
+    },
+    "lawfulRent": {
+      "value": null,
+      "sourceId": null,
+      "status": "missing",
+      "note": "No rent registration or lawful base rent established. Required before determining rent-control eligibility or approved increases."
+    },
+    "occupancyCertificate": {
+      "value": null,
+      "sourceId": null,
+      "status": "missing",
+      "note": "No official certificate of occupancy obtained for 10-occupant claim."
+    },
+    "rentControlApplicability": {
+      "value": null,
+      "sourceId": null,
+      "status": "missing",
+      "note": "Property-specific rent control applicability not established. Version conflict between 2021 (15%) and 2022 (20%/$3,000) ordinance documents."
+    },
+    "medianCitywidRent": {
+      "value": 1814,
+      "unit": "USD/month",
+      "sourceId": "S09",
+      "status": "verified",
+      "note": "Census QuickFacts 2020–2024 citywide median. Not a 6-bedroom segment estimate."
+    }
+  },
+  "conflicts": [
+    {
+      "id": "C01",
+      "field": "rent_metric",
+      "type": "different-metrics",
+      "values": [
+        { "metric": "Asking rent", "value": 5665, "sourceId": "S04" },
+        { "metric": "Automated estimate", "value": 2942, "sourceId": "S06" }
+      ],
+      "gap": 2723,
+      "resolution": "preserved-both",
+      "reason": "These are different rent metrics, not competing votes on the same value. The Redfin estimate uses an internal model with a comparison set including 2–5 BR units. The $2,723/month gap ($32,676 annualized) reflects likely segment mismatch, not a proven overask.",
+      "decisionImpact": "informational",
+      "critical": false
+    },
+    {
+      "id": "C02",
+      "field": "availability_vs_lease_dates",
+      "type": "temporal-semantic",
+      "values": [
+        { "metric": "Availability badge", "value": "Available now / active listing", "sourceId": "S04" },
+        { "metric": "Explicit lease window", "value": "June 1, 2027 to May 31, 2028", "sourceId": "S04" }
+      ],
+      "gap": null,
+      "resolution": "explicit-lease-preferred",
+      "reason": "An active listing badge does not mean immediate occupancy. The listing narrative explicitly states a June 2027–May 2028 lease window. Prefer the explicit contract window for planning; label provisional and request owner confirmation.",
+      "decisionImpact": "moderate",
+      "critical": false
+    },
+    {
+      "id": "C03",
+      "field": "assessed_value",
+      "type": "arithmetic-discrepancy",
+      "values": [
+        { "metric": "NJParcels total", "value": 307000, "sourceId": "S08" },
+        { "metric": "NJParcels land", "value": 190500, "sourceId": "S08" },
+        { "metric": "NJParcels improvement", "value": 497500, "sourceId": "S08" },
+        { "metric": "Components sum", "value": 688000, "sourceId": "S08" }
+      ],
+      "gap": 381000,
+      "resolution": "quarantined",
+      "reason": "Land ($190,500) + Improvement ($497,500) = $688,000, not the stated total of $307,000. Possible mixed vintages in the aggregator's display. Preserving all values; not using for property tax calculations or profit analysis.",
+      "decisionImpact": "informational",
+      "critical": false
+    },
+    {
+      "id": "C04",
+      "field": "sale_date",
+      "type": "unresolved-date",
+      "values": [
+        { "metric": "Redfin sale date", "value": "2021-12-21", "sourceId": "S06" },
+        { "metric": "NJParcels sale date", "value": "2021-12-14", "sourceId": "S08" }
+      ],
+      "gap": null,
+      "resolution": "preserved-unresolved",
+      "reason": "Could reflect closing vs recording date semantics. Non-blocking for the rent pricing decision.",
+      "decisionImpact": "informational",
+      "critical": false
+    },
+    {
+      "id": "C05",
+      "field": "occupancy_certification",
+      "type": "missing-verification",
+      "values": [
+        { "metric": "Marketed occupancy", "value": "Up to 10 occupants", "sourceId": "S04" },
+        { "metric": "Official certificate", "value": null, "sourceId": null }
+      ],
+      "gap": null,
+      "resolution": "missing-evidence-not-confirmed",
+      "reason": "Marketing a 10-occupant house does not constitute legal verification. No certificate of occupancy obtained. This is a missing-evidence condition, not evidence of illegal use.",
+      "decisionImpact": "moderate",
+      "critical": true
+    },
+    {
+      "id": "C06",
+      "field": "rent_control_threshold",
+      "type": "version-conflict",
+      "values": [
+        { "metric": "2021 guidance threshold", "value": "15%", "sourceId": "S15" },
+        { "metric": "2022 ordinance threshold", "value": "20% or $3,000", "sourceId": "S16" }
+      ],
+      "gap": null,
+      "resolution": "unresolved-legal-conflict",
+      "reason": "Two different regulatory documents from the same city establish different thresholds. Current controlling version and property-specific applicability not established. Neither threshold should be applied automatically.",
+      "decisionImpact": "blocking",
+      "critical": true
+    }
+  ],
+  "comparables": [
+    {
+      "id": "CMP01",
+      "address": "35 Guilden St, New Brunswick, NJ",
+      "sourceId": "S18",
+      "askingRent": 8235,
+      "bedrooms": 6,
+      "bathrooms": 2,
+      "leaseMonth": "2027-06",
+      "rentalBasis": "whole-house",
+      "notes": "Renovated; condition premium likely.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP02",
+      "address": "32 Delafield St, New Brunswick, NJ",
+      "sourceId": "S19",
+      "askingRent": 6436,
+      "bedrooms": 6,
+      "bathrooms": 3,
+      "leaseMonth": "2027-06",
+      "rentalBasis": "whole-house",
+      "notes": "Upgraded features, parking. Extra bathroom vs subject.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP03",
+      "address": "100 Sicard St, New Brunswick, NJ",
+      "sourceId": "S20",
+      "askingRent": 7593,
+      "bedrooms": 5,
+      "bathrooms": 2,
+      "leaseMonth": "2027-06",
+      "rentalBasis": "whole-house",
+      "notes": "5 bedrooms; outside primary 6-BR segment. Included as market context with caveat.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP04",
+      "address": "61 Huntington St, New Brunswick, NJ",
+      "sourceId": "S21",
+      "askingRent": null,
+      "bedrooms": 6,
+      "bathrooms": 2,
+      "leaseMonth": null,
+      "rentalBasis": "whole-house",
+      "notes": "Earlier candidate; rent not established in current research.",
+      "included": false,
+      "exclusionReason": "Rent not established; excluded from pricing analysis."
+    },
+    {
+      "id": "CMP05",
+      "address": "46 Division St, New Brunswick, NJ",
+      "sourceId": "S06",
+      "askingRent": 2873,
+      "bedrooms": 3,
+      "bathrooms": 1,
+      "leaseMonth": null,
+      "rentalBasis": "whole-house",
+      "notes": "3 bedrooms; different market segment.",
+      "included": false,
+      "exclusionReason": "Bedroom count outside 5–7 range; excluded from 6-BR segment analysis."
+    },
+    {
+      "id": "CMP06",
+      "address": "126 Jones Ave, New Brunswick, NJ",
+      "sourceId": "S06",
+      "askingRent": 3000,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "leaseMonth": null,
+      "rentalBasis": "whole-house",
+      "notes": "2 bedrooms; different market segment.",
+      "included": false,
+      "exclusionReason": "Bedroom count outside 5–7 range; excluded from 6-BR segment analysis."
+    }
+  ],
+  "leaseTerm": {
+    "startDate": "2027-06-01",
+    "endDate": "2028-05-31",
+    "totalDays": 366,
+    "note": "June 1, 2027 to May 31, 2028 inclusive = 366 days (2028 is a leap year)."
+  },
+  "regulatoryChecklist": [
+    {
+      "item": "Lawful base rent verification",
+      "status": "missing",
+      "action": "Obtain rent registration records from New Brunswick Rent Leveling Office"
+    },
+    {
+      "item": "Rent control applicability determination",
+      "status": "unresolved",
+      "action": "Confirm whether property is subject to rent control under current ordinance"
+    },
+    {
+      "item": "Certificate of occupancy for 10 occupants",
+      "status": "missing",
+      "action": "Obtain official certificate confirming lawful occupancy for 6-bedroom, 10-person configuration"
+    },
+    {
+      "item": "Current applicable ordinance version",
+      "status": "unresolved",
+      "action": "Confirm controlling version between 2021 (15%) and 2022 (20%/$3,000) guidance documents"
+    }
+  ]
+}

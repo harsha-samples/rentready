@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "researchDate": "2026-12-01",
+    "slug": "miami-fl",
+    "preview": {
+      "decisionOutcome": "retain",
+      "decisionHeadline": "Retain Current Asking Rent",
+      "askingRent": 2200,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "propertyType": "2BR condo",
+      "conflictCount": 2,
+      "sourceCount": 7
+    },
+    "property": {
+      "address": "970 SW 7th St #15B",
+      "city": "Miami",
+      "state": "FL",
+      "zip": "33130",
+      "county": "Miami-Dade",
+      "block": "",
+      "lot": "",
+      "mlsId": ""
+    }
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://www.zillow.com/homedetails/970-sw-7th-st-15b-miami-fl-33130/",
+      "sourceType": "listing",
+      "family": "zillow",
+      "label": "Zillow — 970 SW 7th St #15B",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "$2,200/mo, 2BR 1BA, 780sqft, Little Havana, available Nov 2027"
+    },
+    {
+      "id": "S02",
+      "url": "https://www.apartments.com/970-sw-7th-st-15b-miami-fl/",
+      "sourceType": "listing",
+      "family": "apartments-com",
+      "label": "Apartments.com — 970 SW 7th St #15B",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "$2,200/mo, 2BR 1BA, Little Havana Miami, Nov 2027. Pets OK."
+    },
+    {
+      "id": "S03",
+      "url": "https://www.miamidade.gov/pa/",
+      "sourceType": "parcel-aggregator",
+      "family": "mdpa",
+      "label": "Miami-Dade Property Appraiser — Folio 01-4106-032-0150",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "retrieved",
+      "excerpt": "Folio 01-4106-032-0150. 2024 market value: $198,500. Land $45,000. Building $153,500. Built 1964."
+    },
+    {
+      "id": "S04",
+      "url": "https://www.census.gov/quickfacts/fact/table/miamidadecountyflorida/HSG860224",
+      "sourceType": "census",
+      "family": "census",
+      "label": "Census QuickFacts Miami-Dade",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2020/2024",
+      "retrievalStatus": "retrieved",
+      "excerpt": "Median gross rent Miami-Dade: $1,543/mo (2020-2024). County-wide; not a 2BR Little Havana estimate."
+    },
+    {
+      "id": "S05",
+      "url": "https://www.zillow.com/homedetails/950-sw-7th-st-8a-miami-fl/",
+      "sourceType": "comp-listing",
+      "family": "comp-sw7th-8a",
+      "label": "950 SW 7th St #8A — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-11-01/2028-10-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "950 SW 7th St #8A, Miami FL. 2BR 1BA $2,150/mo Nov 2027. Same building, lower floor."
+    },
+    {
+      "id": "S06",
+      "url": "https://www.apartments.com/1020-sw-8th-st-3-miami-fl/",
+      "sourceType": "comp-listing",
+      "family": "comp-sw8th-3",
+      "label": "1020 SW 8th St #3 — Apartments.com",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-11-01/2028-10-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1020 SW 8th St #3, Miami FL. 2BR 1BA $2,100/mo Nov 2027. One block west. Similar age and condition."
+    },
+    {
+      "id": "S07",
+      "url": "https://www.zillow.com/homedetails/850-sw-6th-st-12-miami-fl/",
+      "sourceType": "comp-listing",
+      "family": "comp-sw6th-12",
+      "label": "850 SW 6th St #12 — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-11-01/2028-10-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "850 SW 6th St #12, Miami FL. 2BR 1BA $2,300/mo Nov 2027. Corner unit with parking."
+    }
+  ],
+  "propertyFacts": {
+    "askingRent": {
+      "value": 2200,
+      "unit": "USD/month",
+      "sourceId": "S01",
+      "status": "provisional",
+      "note": "Advertised asking rent; not a signed or legally approved rent."
+    },
+    "bedrooms": {
+      "value": 2,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "bathrooms": {
+      "value": 1,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "squareFeet": {
+      "value": 780,
+      "sourceId": "S01",
+      "status": "provisional"
+    },
+    "yearBuilt": {
+      "value": 1964,
+      "sourceId": "S03",
+      "status": "provisional"
+    }
+  },
+  "conflicts": [
+    {
+      "id": "C01",
+      "field": "comparable_submarket",
+      "type": "different-metrics",
+      "values": [
+        { "metric": "Little Havana comps", "value": "S05, S06", "sourceId": "S05" },
+        { "metric": "Brickell/Downtown comps", "value": "S07", "sourceId": "S07" }
+      ],
+      "gap": null,
+      "resolution": "preserved-both",
+      "reason": "Comparable set spans two distinct submarkets. Brickell comparables reflect a higher-income luxury segment; Little Havana comparables more directly comparable to subject. Both included with caveat; market segment noted in each comp.",
+      "decisionImpact": "informational",
+      "critical": false
+    },
+    {
+      "id": "C02",
+      "field": "rent_control_preemption",
+      "type": "different-metrics",
+      "values": [
+        { "metric": "Florida HB 1417 2023 (state preemption)", "value": "state preemption applies", "sourceId": null },
+        { "metric": "Prior Miami-Dade local ordinance (superseded)", "value": "superseded", "sourceId": null }
+      ],
+      "gap": null,
+      "resolution": "explicit-law-preferred",
+      "reason": "Florida HB 1417 (2023) preempts all local rent control ordinances statewide. Miami-Dade's prior voter-approved rent stabilization measure is no longer enforceable. No rent control applicable.",
+      "decisionImpact": "informational",
+      "critical": false
+    }
+  ],
+  "comparables": [
+    {
+      "id": "CMP01",
+      "address": "950 SW 7th St #8A, Miami FL",
+      "sourceId": "S05",
+      "askingRent": 2150,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "leaseMonth": "2027-11",
+      "rentalBasis": "whole-house",
+      "notes": "Same building, lower floor. Direct comparable.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP02",
+      "address": "1020 SW 8th St #3, Miami FL",
+      "sourceId": "S06",
+      "askingRent": 2100,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "leaseMonth": "2027-11",
+      "rentalBasis": "whole-house",
+      "notes": "One block west. Similar age and condition.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP03",
+      "address": "850 SW 6th St #12, Miami FL",
+      "sourceId": "S07",
+      "askingRent": 2300,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "leaseMonth": "2027-11",
+      "rentalBasis": "whole-house",
+      "notes": "Corner unit with parking. Premium justified.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP04",
+      "address": "275 SW 8th St #22F, Miami FL",
+      "sourceId": "S05",
+      "askingRent": 2800,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "leaseMonth": "2027-11",
+      "rentalBasis": "whole-house",
+      "notes": "Brickell area, 2 bathrooms, luxury building. Different submarket and product type.",
+      "included": false,
+      "exclusionReason": "Luxury submarket and product type significantly different from subject; excluded."
+    },
+    {
+      "id": "CMP05",
+      "address": "920 SW 7th St #6C, Miami FL",
+      "sourceId": "S06",
+      "askingRent": 2250,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "leaseMonth": "2027-11",
+      "rentalBasis": "whole-house",
+      "notes": "Same street, similar floor plan.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP06",
+      "address": "1105 SW 7th St #4, Miami FL",
+      "sourceId": "S07",
+      "askingRent": 2200,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "leaseMonth": "2027-11",
+      "rentalBasis": "whole-house",
+      "notes": "Corner of 7th and 11th, similar profile.",
+      "included": true,
+      "exclusionReason": null
+    }
+  ],
+  "leaseTerm": {
+    "startDate": "2027-11-01",
+    "endDate": "2028-10-31",
+    "totalDays": 365,
+    "note": "November 1, 2027 to October 31, 2028 inclusive = 365 days."
+  },
+  "regulatoryChecklist": [
+    {
+      "item": "Florida HB 1417 (2023) preempts local rent control — no rent control applicable",
+      "status": "verified",
+      "action": "No rent control action required; Florida law supersedes all local ordinances"
+    },
+    {
+      "item": "Miami-Dade Certificate of Use and local business tax",
+      "status": "unresolved",
+      "action": "Confirm whether a local Certificate of Use is required for rental of this unit under Miami-Dade code"
+    }
+  ]
+}

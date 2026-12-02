@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "researchDate": "2026-12-01",
+    "slug": "chicago-il",
+    "preview": {
+      "decisionOutcome": "hold",
+      "decisionHeadline": "Hold for Verification",
+      "askingRent": 2850,
+      "bedrooms": 3,
+      "bathrooms": 1,
+      "propertyType": "3BR apartment",
+      "conflictCount": 3,
+      "sourceCount": 8
+    },
+    "property": {
+      "address": "2847 N Milwaukee Ave #3F",
+      "city": "Chicago",
+      "state": "IL",
+      "zip": "60618",
+      "county": "Cook",
+      "block": "",
+      "lot": "",
+      "mlsId": ""
+    }
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://www.zillow.com/homedetails/2847-n-milwaukee-ave-3f-chicago-il-60618/",
+      "sourceType": "listing",
+      "family": "zillow",
+      "label": "Zillow — 2847 N Milwaukee Ave #3F",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "$2,850/mo, 3BR 1BA, 850sqft, lease Aug 1 2027"
+    },
+    {
+      "id": "S02",
+      "url": "https://www.zumper.com/apartments-for-rent/chicago-il/logan-square",
+      "sourceType": "listing",
+      "family": "zumper",
+      "label": "Zumper — 2847 N Milwaukee Ave #3F",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "$2,795/mo, 3BR, Aug 2027 available"
+    },
+    {
+      "id": "S03",
+      "url": "https://chicago.craigslist.org/chc/apa/",
+      "sourceType": "listing",
+      "family": "craigslist",
+      "label": "Craigslist — 2847 N Milwaukee Ave #3F",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved-incomplete",
+      "excerpt": "3BR Logan Square $2,850/mo heat included"
+    },
+    {
+      "id": "S04",
+      "url": "https://www.cookcountyassessor.com/pin/13-25-412-016",
+      "sourceType": "parcel-aggregator",
+      "family": "cook-assessor",
+      "label": "Cook County Assessor — PIN 13-25-412-016",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "retrieved",
+      "excerpt": "PIN 13-25-412-016, assessed $89,000, improvement $71,000, land $18,000. Built 1922."
+    },
+    {
+      "id": "S05",
+      "url": "https://www.chicago.gov/city/en/depts/bldgs.html",
+      "sourceType": "regulatory",
+      "family": "chicago-buildings",
+      "label": "Chicago Dept of Buildings — Rental Registration",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "not-retrieved",
+      "excerpt": "Rental building registration and RLTO compliance verification not retrieved"
+    },
+    {
+      "id": "S06",
+      "url": "https://www.census.gov/quickfacts/fact/table/chicagocityillinois/HSG860224",
+      "sourceType": "census",
+      "family": "census",
+      "label": "Census QuickFacts Chicago",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2020/2024",
+      "retrievalStatus": "retrieved",
+      "excerpt": "Median gross rent Chicago: $1,282/mo (2020-2024). Citywide; not a 3-bedroom segment estimate."
+    },
+    {
+      "id": "S07",
+      "url": "https://www.zillow.com/homedetails/2740-n-sacramento-ave-chicago-il/",
+      "sourceType": "comp-listing",
+      "family": "comp-sacramento",
+      "label": "2740 N Sacramento Ave — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-08-01/2028-07-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "2740 N Sacramento Ave, Chicago IL. 3BR 1BA $2,900/mo Aug 2027"
+    },
+    {
+      "id": "S08",
+      "url": "https://www.apartments.com/3012-w-fullerton-ave-2-chicago-il/",
+      "sourceType": "comp-listing",
+      "family": "comp-fullerton",
+      "label": "3012 W Fullerton Ave #2 — Apartments.com",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-08-01/2028-07-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "3012 W Fullerton Ave #2, Chicago IL. 3BR 1BA $2,750/mo Aug 2027. Recently renovated."
+    }
+  ],
+  "propertyFacts": {
+    "askingRent": {
+      "value": 2850,
+      "unit": "USD/month",
+      "sourceId": "S01",
+      "status": "provisional",
+      "note": "Advertised asking rent; not a signed or legally approved rent."
+    },
+    "bedrooms": {
+      "value": 3,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "bathrooms": {
+      "value": 1,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "squareFeet": {
+      "value": 850,
+      "sourceId": "S02",
+      "status": "provisional"
+    },
+    "yearBuilt": {
+      "value": 1922,
+      "sourceId": "S04",
+      "status": "provisional"
+    },
+    "lawfulRent": {
+      "value": null,
+      "sourceId": null,
+      "status": "missing",
+      "note": "Chicago RLTO requires landlord to disclose lawful rent and provide copy of ordinance. Not verified."
+    }
+  },
+  "conflicts": [
+    {
+      "id": "C01",
+      "field": "rent_metric",
+      "type": "different-metrics",
+      "values": [
+        { "metric": "Zillow asking rent", "value": 2850, "sourceId": "S01" },
+        { "metric": "Zumper asking rent", "value": 2795, "sourceId": "S02" }
+      ],
+      "gap": 55,
+      "resolution": "preserved-both",
+      "reason": "Same unit listed at different prices on different platforms. Likely display-lag or negotiation-range difference. Both preserved; neither is a signed lease.",
+      "decisionImpact": "informational",
+      "critical": false
+    },
+    {
+      "id": "C02",
+      "field": "heat_inclusion",
+      "type": "different-metrics",
+      "values": [
+        { "metric": "Zillow heat inclusion", "value": "not mentioned", "sourceId": "S01" },
+        { "metric": "Craigslist heat inclusion", "value": "heat included", "sourceId": "S03" }
+      ],
+      "gap": null,
+      "resolution": "unverified",
+      "reason": "Craigslist ad claims heat included; Zillow listing does not mention it. Effective cost to tenant differs by estimated $100-150/mo in winter months. Owner confirmation required.",
+      "decisionImpact": "moderate",
+      "critical": false
+    },
+    {
+      "id": "C03",
+      "field": "chicago_rlto_compliance",
+      "type": "missing-verification",
+      "values": [
+        { "metric": "RLTO disclosure and registration", "value": null, "sourceId": "S05" },
+        { "metric": "Retrieved status", "value": null, "sourceId": null }
+      ],
+      "gap": null,
+      "resolution": "unresolved-legal-conflict",
+      "reason": "Chicago Residential Landlord Tenant Ordinance requires rental unit registration, written disclosure of ordinance summary, security deposit interest (if applicable), and just cause compliance. Building registration and landlord compliance status not verified.",
+      "decisionImpact": "blocking",
+      "critical": true
+    }
+  ],
+  "comparables": [
+    {
+      "id": "CMP01",
+      "address": "2740 N Sacramento Ave, Chicago IL",
+      "sourceId": "S07",
+      "askingRent": 2900,
+      "bedrooms": 3,
+      "bathrooms": 1,
+      "leaseMonth": "2027-08",
+      "rentalBasis": "whole-house",
+      "notes": "Corner unit, 3-flat building. Direct comparable.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP02",
+      "address": "3012 W Fullerton Ave #2, Chicago IL",
+      "sourceId": "S08",
+      "askingRent": 2750,
+      "bedrooms": 3,
+      "bathrooms": 1,
+      "leaseMonth": "2027-08",
+      "rentalBasis": "whole-house",
+      "notes": "Recently renovated. Slightly larger floorplan than subject.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP03",
+      "address": "2614 N Kimball Ave, Chicago IL",
+      "sourceId": "S06",
+      "askingRent": 2650,
+      "bedrooms": 3,
+      "bathrooms": 1,
+      "leaseMonth": null,
+      "rentalBasis": "whole-house",
+      "notes": "Listed on Zillow without lease start date. Timing unverified.",
+      "included": false,
+      "exclusionReason": "Lease timing not established; excluded from pricing analysis."
+    },
+    {
+      "id": "CMP04",
+      "address": "3121 W Diversey Ave #1, Chicago IL",
+      "sourceId": "S06",
+      "askingRent": 3200,
+      "bedrooms": 4,
+      "bathrooms": 2,
+      "leaseMonth": "2027-08",
+      "rentalBasis": "whole-house",
+      "notes": "4 bedrooms; different market segment.",
+      "included": false,
+      "exclusionReason": "Bedroom count outside comparable range; excluded."
+    }
+  ],
+  "leaseTerm": {
+    "startDate": "2027-08-01",
+    "endDate": "2028-07-31",
+    "totalDays": 365,
+    "note": "August 1, 2027 to July 31, 2028 inclusive = 365 days."
+  },
+  "regulatoryChecklist": [
+    {
+      "item": "Lawful RLTO compliance and rental unit registration verification",
+      "status": "missing",
+      "action": "Contact Chicago Dept of Buildings to verify rental registration and RLTO compliance"
+    },
+    {
+      "item": "Just Cause for Eviction ordinance applicability",
+      "status": "unresolved",
+      "action": "Confirm compliance with Chicago's Just Cause for Eviction ordinance before tenanting"
+    },
+    {
+      "item": "Security deposit interest obligation",
+      "status": "unresolved",
+      "action": "Determine if security deposit interest is owed under Chicago RLTO"
+    }
+  ]
+}

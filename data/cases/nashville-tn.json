@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "researchDate": "2026-12-01",
+    "slug": "nashville-tn",
+    "preview": {
+      "decisionOutcome": "increase",
+      "decisionHeadline": "Consider Increasing Asking Rent",
+      "askingRent": 2650,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "propertyType": "3BR house",
+      "conflictCount": 2,
+      "sourceCount": 8
+    },
+    "property": {
+      "address": "1104 Fatherland St",
+      "city": "Nashville",
+      "state": "TN",
+      "zip": "37206",
+      "county": "Davidson",
+      "block": "",
+      "lot": "",
+      "mlsId": ""
+    }
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://www.zillow.com/homedetails/1104-fatherland-st-nashville-tn-37206/",
+      "sourceType": "listing",
+      "family": "zillow",
+      "label": "Zillow — 1104 Fatherland St",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2026-11-01/2026-12-01",
+      "retrievalStatus": "retrieved",
+      "excerpt": "$2,650/mo, 3BR 2BA, 1380sqft, East Nashville, available Aug 2027. Off-street parking."
+    },
+    {
+      "id": "S02",
+      "url": "https://www.redfin.com/TN/Nashville/1104-Fatherland-St-37206/",
+      "sourceType": "aggregator",
+      "family": "redfin",
+      "label": "Redfin — 1104 Fatherland St",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "retrieved",
+      "excerpt": "Redfin Estimate $2,180/mo. 3BR 2BA craftsman bungalow. Sold Mar 2022 for $498,000."
+    },
+    {
+      "id": "S03",
+      "url": "https://www.padctn.org/",
+      "sourceType": "parcel-aggregator",
+      "family": "davidson-assessor",
+      "label": "Davidson County Assessor — Parcel 083-02-0-049.00",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": null,
+      "retrievalStatus": "retrieved",
+      "excerpt": "Parcel 083-02-0-049.00. 2024 appraised value $512,000. Land $180,000. Improvement $332,000. Built 1940."
+    },
+    {
+      "id": "S04",
+      "url": "https://www.census.gov/quickfacts/fact/table/nashvilledavidsonmetrogovernmenttennessee/HSG860224",
+      "sourceType": "census",
+      "family": "census",
+      "label": "Census QuickFacts Nashville-Davidson",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2020/2024",
+      "retrievalStatus": "retrieved",
+      "excerpt": "Median gross rent Nashville-Davidson: $1,344/mo (2020-2024). Metro-wide; not a 3BR East Nashville estimate."
+    },
+    {
+      "id": "S05",
+      "url": "https://www.zillow.com/homedetails/1118-fatherland-st-nashville-tn/",
+      "sourceType": "comp-listing",
+      "family": "comp-fatherland-1118",
+      "label": "1118 Fatherland St — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-08-01/2028-07-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1118 Fatherland St, Nashville TN. 3BR 2BA $2,800/mo Aug 2027. Same street, similar bungalow profile."
+    },
+    {
+      "id": "S06",
+      "url": "https://www.apartments.com/1205-shelby-ave-nashville-tn/",
+      "sourceType": "comp-listing",
+      "family": "comp-shelby-1205",
+      "label": "1205 Shelby Ave — Apartments.com",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-08-01/2028-07-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1205 Shelby Ave, Nashville TN. 3BR 2BA $2,900/mo Aug 2027. East Nashville craftsman."
+    },
+    {
+      "id": "S07",
+      "url": "https://www.zillow.com/homedetails/1033-ordway-pl-nashville-tn/",
+      "sourceType": "comp-listing",
+      "family": "comp-ordway-1033",
+      "label": "1033 Ordway Pl — Zillow",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-08-01/2028-07-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1033 Ordway Pl, Nashville TN. 3BR 2BA $2,750/mo Aug 2027. East Nashville classic, similar square footage."
+    },
+    {
+      "id": "S08",
+      "url": "https://www.apartments.com/1412-meridian-st-nashville-tn/",
+      "sourceType": "comp-listing",
+      "family": "comp-meridian-1412",
+      "label": "1412 Meridian St — Apartments.com",
+      "checkedOn": "2026-12-01",
+      "effectivePeriod": "2027-08-01/2028-07-31",
+      "retrievalStatus": "retrieved",
+      "excerpt": "1412 Meridian St, Nashville TN. 3BR 2BA $3,000/mo Aug 2027. Corner lot, 2-car garage."
+    }
+  ],
+  "propertyFacts": {
+    "askingRent": {
+      "value": 2650,
+      "unit": "USD/month",
+      "sourceId": "S01",
+      "status": "provisional",
+      "note": "Advertised asking rent; not a signed or legally approved rent."
+    },
+    "bedrooms": {
+      "value": 3,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "bathrooms": {
+      "value": 2,
+      "sourceId": "S01",
+      "status": "verified"
+    },
+    "squareFeet": {
+      "value": 1380,
+      "sourceId": "S01",
+      "status": "provisional"
+    },
+    "yearBuilt": {
+      "value": 1940,
+      "sourceId": "S03",
+      "status": "provisional"
+    },
+    "recentSalePrice": {
+      "value": 498000,
+      "sourceId": "S02",
+      "status": "provisional",
+      "note": "Redfin reports Mar 2022 sale. Post-renovation asking rent reflects current condition."
+    },
+    "redfin_estimate": {
+      "value": 2180,
+      "unit": "USD/month",
+      "sourceId": "S02",
+      "status": "provisional",
+      "note": "Automated Redfin estimate using internal model. Likely based on comps that predate East Nashville rental surge. Gap of $470/mo may reflect market appreciation since model training data."
+    }
+  },
+  "conflicts": [
+    {
+      "id": "C01",
+      "field": "rent_metric",
+      "type": "different-metrics",
+      "values": [
+        { "metric": "Asking rent", "value": 2650, "sourceId": "S01" },
+        { "metric": "Redfin estimate", "value": 2180, "sourceId": "S02" }
+      ],
+      "gap": 470,
+      "resolution": "preserved-both",
+      "reason": "Different metrics: asking price vs automated model. The $470/mo gap ($5,640 annualized) likely reflects East Nashville market appreciation and post-renovation condition, not established by the model's comparison set. Both preserved; neither is a signed lease.",
+      "decisionImpact": "informational",
+      "critical": false
+    },
+    {
+      "id": "C02",
+      "field": "assessed_vs_sale",
+      "type": "different-metrics",
+      "values": [
+        { "metric": "2022 sale price", "value": 498000, "sourceId": "S02" },
+        { "metric": "2024 assessed value", "value": 512000, "sourceId": "S03" }
+      ],
+      "gap": null,
+      "resolution": "preserved-both",
+      "reason": "Assessment ($512,000) modestly above 2022 sale price ($498,000); consistent with East Nashville appreciation trend. No conflict requiring resolution.",
+      "decisionImpact": "informational",
+      "critical": false
+    }
+  ],
+  "comparables": [
+    {
+      "id": "CMP01",
+      "address": "1118 Fatherland St, Nashville TN",
+      "sourceId": "S05",
+      "askingRent": 2800,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "leaseMonth": "2027-08",
+      "rentalBasis": "whole-house",
+      "notes": "Same street, similar bungalow profile. Direct comparable.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP02",
+      "address": "1205 Shelby Ave, Nashville TN",
+      "sourceId": "S06",
+      "askingRent": 2900,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "leaseMonth": "2027-08",
+      "rentalBasis": "whole-house",
+      "notes": "East Nashville craftsman. Slightly larger, renovated kitchen.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP03",
+      "address": "1033 Ordway Pl, Nashville TN",
+      "sourceId": "S07",
+      "askingRent": 2750,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "leaseMonth": "2027-08",
+      "rentalBasis": "whole-house",
+      "notes": "East Nashville classic, similar square footage.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP04",
+      "address": "1412 Meridian St, Nashville TN",
+      "sourceId": "S08",
+      "askingRent": 3000,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "leaseMonth": "2027-08",
+      "rentalBasis": "whole-house",
+      "notes": "Corner lot, 2-car garage. Location premium over subject.",
+      "included": true,
+      "exclusionReason": null
+    },
+    {
+      "id": "CMP05",
+      "address": "920 Holly St, Nashville TN",
+      "sourceId": "S05",
+      "askingRent": 2850,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "leaseMonth": "2027-08",
+      "rentalBasis": "whole-house",
+      "notes": "East Nashville. Comparable size and finish.",
+      "included": true,
+      "exclusionReason": null
+    }
+  ],
+  "leaseTerm": {
+    "startDate": "2027-08-01",
+    "endDate": "2028-07-31",
+    "totalDays": 365,
+    "note": "August 1, 2027 to July 31, 2028 inclusive = 365 days."
+  },
+  "regulatoryChecklist": [
+    {
+      "item": "Tennessee prohibits local rent control ordinances (TCA §66-35-102)",
+      "status": "verified",
+      "action": "No rent control action required; Tennessee law prohibits local rent ordinances"
+    },
+    {
+      "item": "Davidson County property tax and registration",
+      "status": "verified",
+      "action": "No special rental registration required in Nashville for single-family rentals"
+    }
+  ]
+}

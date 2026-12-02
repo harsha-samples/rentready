@@ -9,6 +9,16 @@ function truncate(text: string): string {
   return text.length > MAX_EXCERPT_CHARS ? text.slice(0, MAX_EXCERPT_CHARS) + "…" : text;
 }
 
+function stripCodeFences(text: string): string {
+  const trimmed = text.trim();
+  if (trimmed.startsWith("```")) {
+    const lines = trimmed.split("\n");
+    const end = lines.lastIndexOf("```");
+    return lines.slice(1, end > 0 ? end : undefined).join("\n");
+  }
+  return trimmed;
+}
+
 function buildExcerptBlock(sources: Source[]): string {
   return sources
     .filter((s) => s.retrievalStatus !== "not-retrieved")
@@ -50,7 +60,7 @@ export async function runAiAnalysis(sources: Source[]): Promise<AiResult> {
     const stage1 = await Promise.race([
       client.messages.create({
         model: "claude-haiku-4-5-20251001",
-        max_tokens: 800,
+        max_tokens: 2000,
         messages: [
           {
             role: "user",
@@ -84,7 +94,7 @@ Respond with valid JSON only. Do not add commentary outside JSON.
       new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Stage 1 timeout")), TIMEOUT_MS)),
     ]);
 
-    const raw = stage1.content[0].type === "text" ? JSON.parse(stage1.content[0].text) : null;
+    const raw = stage1.content[0].type === "text" ? JSON.parse(stripCodeFences(stage1.content[0].text)) : null;
     const validation = validateStage1(raw, validSourceIds);
 
     if (validation.data && validation.data.claims.length > 0) {
@@ -114,7 +124,7 @@ Missing: lawful base rent, official tax record, certificate of occupancy, confir
       const stage2 = await Promise.race([
         client.messages.create({
           model: "claude-haiku-4-5-20251001",
-          max_tokens: 600,
+          max_tokens: 1200,
           messages: [
             {
               role: "user",
@@ -140,7 +150,7 @@ Respond with valid JSON only:
         new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Stage 2 timeout")), TIMEOUT_MS)),
       ]);
 
-      const raw = stage2.content[0].type === "text" ? JSON.parse(stage2.content[0].text) : null;
+      const raw = stage2.content[0].type === "text" ? JSON.parse(stripCodeFences(stage2.content[0].text)) : null;
       const validation = validateStage2(raw);
 
       if (validation.valid && validation.data) {
@@ -150,8 +160,8 @@ Respond with valid JSON only:
         stage2Status = "partial";
         explanation = null;
       }
-    } catch {
-      stage2Status = "failed";
+    } catch (err) {
+      stage2Status = err instanceof Error && err.message.includes("timeout") ? "failed" : "failed";
       explanation = null;
     }
   }

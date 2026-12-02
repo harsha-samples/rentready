@@ -1,30 +1,159 @@
+/* --- Page wrapper ---------------------------------------------- */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Hero section ---------------------------------------------- */
+.hero {
+  background: var(--color-navy);
+  padding: var(--space-12) var(--space-8) var(--space-10);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  overflow: hidden;
+}
+
+.heroContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.heroMascot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 0;
+}
+
+.heroEyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.heroEyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 2px;
+  background: var(--color-lime);
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  line-height: 0.95;
+  margin-bottom: var(--space-5);
+}
+
+.heroTitle span {
+  color: var(--color-lime);
+}
+
+.heroSub {
+  font-size: var(--text-md);
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+/* --- Feature chips row ----------------------------------------- */
+.featureRow {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-6);
+}
+
+.featureChip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.04em;
+}
+
+.featureChipDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-lime);
+  flex-shrink: 0;
+}
+
+/* --- Search section -------------------------------------------- */
 .searchWrap {
-  max-width: 760px;
+  flex: 1;
+  max-width: 820px;
   margin: 0 auto;
-  padding: var(--space-8) var(--space-4);
+  padding: var(--space-8) var(--space-6) var(--space-10);
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
 }
 
+/* --- Main search card ------------------------------------------ */
 .searchCard {
-  background: var(--color-white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: var(--space-6);
+  padding: var(--space-6) var(--space-8);
+}
+
+.searchCardLabel {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-navy);
+  padding: 3px 10px 3px 7px;
+  border-left: 3px solid var(--color-lime);
+  background: rgba(204, 232, 54, 0.14);
+  border-radius: 0 2px 2px 0;
+  margin-bottom: var(--space-5);
 }
 
 .searchHeadline {
-  font-size: var(--text-xl);
-  font-weight: var(--fw-bold);
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   color: var(--color-navy);
+  line-height: 1;
   margin-bottom: var(--space-2);
 }
 
 .searchSub {
   font-size: var(--text-sm);
   color: var(--color-muted);
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: var(--space-5);
 }
 
@@ -38,26 +167,74 @@
 .urlInput {
   flex: 1;
   min-width: 260px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  padding: var(--space-2) var(--space-3);
+  padding: 10px var(--space-4);
   font-size: var(--text-sm);
   font-family: var(--font-body);
   color: var(--color-body);
   background: var(--color-canvas);
+  transition: border-color 0.1s;
+}
+
+.urlInput::placeholder {
+  color: var(--color-muted-light);
 }
 
 .urlInput:focus {
-  outline: 2px solid var(--color-teal);
-  outline-offset: -1px;
-  border-color: var(--color-teal);
+  outline: none;
+  border-color: var(--color-navy);
+  box-shadow: 0 0 0 3px rgba(204, 232, 54, 0.3);
 }
 
+.searchBtn {
+  background: var(--color-lime);
+  color: var(--color-navy);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px var(--space-6);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.1s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.searchBtn:hover { background: var(--color-lime-dark); color: white; }
+
+.searchBtn:disabled {
+  background: var(--color-border);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.searchSpinner {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 2px solid rgba(26,43,53,0.25);
+  border-top-color: var(--color-navy);
+  border-radius: 50%;
+  animation: searchSpin 0.7s linear infinite;
+}
+
+@keyframes searchSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Error state ----------------------------------------------- */
 .searchError {
   margin-top: var(--space-4);
   padding: var(--space-3) var(--space-4);
   background: var(--color-red-bg);
-  border-radius: var(--radius-sm);
+  border-left: 3px solid #C0392B;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-size: var(--text-sm);
   color: var(--color-red-text);
   display: flex;
@@ -65,36 +242,44 @@
   gap: var(--space-2);
 }
 
+/* --- Meta note ------------------------------------------------- */
 .searchMeta {
   margin-top: var(--space-4);
   font-size: var(--text-xs);
-  color: var(--color-muted);
-  line-height: 1.5;
+  color: var(--color-muted-light);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
 }
 
 .manualLink {
   background: none;
   border: none;
-  color: var(--color-teal);
+  color: var(--color-navy);
   font-size: var(--text-xs);
   font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
   cursor: pointer;
   padding: 0;
   text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
 }
 
 .manualLink:hover {
-  color: #1e4a3c;
+  text-decoration-color: var(--color-navy);
 }
 
+/* --- OR divider ------------------------------------------------ */
 .orDivider {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   font-size: var(--text-xs);
-  color: var(--color-muted);
+  color: var(--color-muted-light);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
+  font-weight: var(--fw-semibold);
 }
 
 .orDivider::before,
@@ -105,39 +290,187 @@
   background: var(--color-border);
 }
 
+/* --- Default property card ------------------------------------- */
 .defaultCard {
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
+  background: var(--color-navy-mid);
+  border: 1px solid rgba(255,255,255,0.08);
   border-radius: var(--radius);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-5) var(--space-6);
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.defaultCard:hover {
+  background: var(--color-navy);
 }
 
 .defaultLabel {
   font-size: var(--text-xs);
-  color: var(--color-muted);
+  color: rgba(255,255,255,0.4);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.1em;
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-2);
 }
 
 .defaultAddress {
-  font-size: var(--text-md);
-  font-weight: var(--fw-semibold);
-  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  line-height: 1;
 }
 
 .defaultMeta {
   font-size: var(--text-xs);
+  color: rgba(255,255,255,0.45);
+  margin-top: var(--space-2);
+}
+
+.defaultArrow {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--color-lime);
+  font-weight: var(--fw-extrabold);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* --- Cases grid ------------------------------------------------- */
+.casesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+/* --- Case card -------------------------------------------------- */
+.caseCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.caseCard:hover {
+  border-color: var(--color-navy);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
+}
+
+.caseCardCity {
+  font-size: var(--text-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+}
+
+.caseCardAddress {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-body);
+  line-height: 1.2;
+}
+
+.caseCardMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
   color: var(--color-muted);
+  flex-wrap: wrap;
+}
+
+.caseCardType {
+  color: var(--color-muted-light);
+  font-style: italic;
+}
+
+.caseCardBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-1);
+}
+
+.caseCardRent {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-navy);
+  letter-spacing: 0.02em;
+}
+
+.caseCardBadge {
+  font-size: var(--text-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+}
+
+.caseCardBadge[data-outcome="hold"] {
+  background: rgba(217, 119, 6, 0.12);
+  color: #92400E;
+}
+
+.caseCardBadge[data-outcome="retain"] {
+  background: rgba(29, 89, 50, 0.1);
+  color: var(--color-sage-text);
+}
+
+.caseCardBadge[data-outcome="increase"] {
+  background: rgba(29, 89, 50, 0.1);
+  color: var(--color-sage-text);
+}
+
+.caseCardBadge[data-outcome="decrease"] {
+  background: var(--color-red-bg);
+  color: var(--color-red-text);
+}
+
+.caseCardSources {
+  font-size: var(--text-xs);
+  color: var(--color-muted-light);
+  letter-spacing: 0.02em;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 900px) {
+  .casesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 600px) {
-  .searchForm {
-    flex-direction: column;
-  }
-  .urlInput {
-    width: 100%;
-  }
+  .hero { padding: var(--space-8) var(--space-5) var(--space-6); flex-direction: column; align-items: flex-start; }
+  .heroMascot { display: none; }
+  .heroTitle { font-size: 48px; }
+  .searchWrap { padding: var(--space-6) var(--space-4); }
+  .searchCard { padding: var(--space-5); }
+  .searchHeadline { font-size: 24px; }
+  .searchForm { flex-direction: column; }
+  .urlInput { width: 100%; }
+  .searchBtn { width: 100%; justify-content: center; }
+  .featureRow { gap: var(--space-2); }
+  .casesGrid { grid-template-columns: 1fr; }
 }

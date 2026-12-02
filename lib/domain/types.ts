@@ -128,6 +128,17 @@ export interface CaseData {
   meta: {
     version: string;
     researchDate: string;
+    slug?: string;
+    preview?: {
+      decisionOutcome: "retain" | "increase" | "decrease" | "hold";
+      decisionHeadline: string;
+      askingRent: number;
+      bedrooms: number;
+      bathrooms: number;
+      propertyType: string;
+      conflictCount: number;
+      sourceCount: number;
+    };
     property: {
       address: string;
       city: string;
